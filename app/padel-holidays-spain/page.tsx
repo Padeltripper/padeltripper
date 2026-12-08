@@ -97,8 +97,8 @@ export default function Page() {
     offers: {
       '@type': 'AggregateOffer',
       priceCurrency: 'GBP',
-      lowPrice: '545',
-      highPrice: '845',
+      lowPrice: '745',
+      highPrice: '895',
       availability: 'https://schema.org/InStock',
       url: `${SITE_URL}/events`,
     },
@@ -145,8 +145,8 @@ export default function Page() {
           priceCurrency: 'GBP',
           priceSpecification: {
             '@type': 'PriceSpecification',
-            minPrice: '545',
-            maxPrice: '645',
+            minPrice: '745',
+            maxPrice: '745',
             priceCurrency: 'GBP',
           },
           url: `${SITE_URL}/events`,
@@ -157,8 +157,8 @@ export default function Page() {
           priceCurrency: 'GBP',
           priceSpecification: {
             '@type': 'PriceSpecification',
-            minPrice: '745',
-            maxPrice: '845',
+            minPrice: '895',
+            maxPrice: '895',
             priceCurrency: 'GBP',
           },
           url: `${SITE_URL}/events`,

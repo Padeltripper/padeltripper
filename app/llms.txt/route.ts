@@ -18,7 +18,7 @@ Padel Tripper offers premium small-group padel holidays, padel camps and coachin
 - Main location: Alicante, Spain.
 - Main offer: 3-night / 4-day padel holidays with accommodation, coaching, social play and group support.
 - Typical guests: solo travellers, couples, friend groups and mixed-ability padel players.
-- Room pricing: shared room trips usually range from GBP 545-645 per person; private room trips usually range from GBP 745-845.
+- Room pricing: shared room trips for scheduled 2027 trips are GBP 745 per person; private room trips for scheduled 2027 trips are GBP 895.
 - Flights are not included. Guests book flights separately after trip confirmation.
 - Trust signals: Protected Trust Services verified partner; 5.0 Trustpilot rating; founded from the Alicante Social Padel community.
 - Local experience: the founder has hosted 700+ local padel events and built a network of 2000 players in Alicante.
