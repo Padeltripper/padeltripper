@@ -52,7 +52,7 @@ export const padelHolidayFaqs = [
   {
     question: 'How much does a padel holiday in Spain cost?',
     answer:
-      'Current Alicante trips for scheduled 2027 trips are GBP 745 per person in a shared room and GBP 745-845 for a private room, for scheduled 2027 trips. Exact pricing is shown on the events page and enquiry form.',
+      'Scheduled 2027 Alicante trips cost GBP 745 per person in a shared room or GBP 895 for a private room. Exact pricing is shown on the events page and enquiry form.',
   },
 ];
 
