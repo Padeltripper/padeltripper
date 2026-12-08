@@ -206,7 +206,7 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
               </div>
               <div className="rounded-2xl border border-white/15 bg-black/25 px-4 py-3 backdrop-blur-sm">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/45">Private room</p>
-                <p className="mt-1 font-serif text-xl font-black text-white">+£200</p>
+                <p className="mt-1 font-serif text-xl font-black text-white">+£{event.startDate >= '2027-01-01' ? 150 : 200}</p>
               </div>
             </div>
           </div>
