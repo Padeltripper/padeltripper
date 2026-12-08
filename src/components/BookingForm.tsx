@@ -724,8 +724,8 @@ export default function BookingForm({ selectedEventId, priceOverrides }: Booking
                 )}
                 <span className="font-semibold text-brand-dark">
                   {selectedEventBasePriceGbp && Number.isFinite(selectedEventBasePriceGbp)
-                    ? formatGbp(selectedEventBasePriceGbp + 200)
-                    : '£845'}
+                    ? formatGbp(selectedEventBasePriceGbp + 150)
+                    : '£895'}
                 </span>{' '}
                 <span className="text-stone-600">Have a whole room to yourself</span>
               </p>
