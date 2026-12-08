@@ -519,6 +519,7 @@ export default function BookingForm({ selectedEventId, priceOverrides }: Booking
   const [phone, setPhone] = useState('');
   const countryCodeDropdownRef = useRef<HTMLDivElement | null>(null);
   const [numParticipantsInput, setNumParticipantsInput] = useState('1');
+  const [roomRequirements, setRoomRequirements] = useState('');
   const [referralCode, setReferralCode] = useState('');
   const [otherInfo, setOtherInfo] = useState('');
   const [acceptedLegal, setAcceptedLegal] = useState(false);
@@ -667,7 +668,7 @@ export default function BookingForm({ selectedEventId, priceOverrides }: Booking
         phone: normalizedPhone,
         num_participants: getNormalizedParticipants(),
         referral_code: referralCode.trim(),
-        special_requests: `Room requirements: ${(document.getElementById('roomRequirements') as HTMLSelectElement).value}\n${otherInfo.trim()}`,
+        special_requests: `Room requirements: ${roomRequirements}\n${otherInfo.trim()}`,
         accepted_privacy_terms: acceptedLegal,
         eligibility_confirmed: requiresEligibilityConfirmation ? confirmedEligibility : undefined,
         ...attribution,
@@ -866,7 +867,7 @@ export default function BookingForm({ selectedEventId, priceOverrides }: Booking
           </div>
           <div className="md:col-span-2">
   <label className={labelClass}>Room Requirements *</label>
-  <select required id="roomRequirements" className={inputClass}>
+   <select required id="roomRequirements" className={inputClass} value={roomRequirements} onChange={e => setRoomRequirements(e.target.value)}>
     <option value="">Select room requirements...</option>
     <option value="Shared room">Shared room</option>
     <option value="Private room">Private room (+£150 per person)</option>
