@@ -667,7 +667,7 @@ export default function BookingForm({ selectedEventId, priceOverrides }: Booking
         phone: normalizedPhone,
         num_participants: getNormalizedParticipants(),
         referral_code: referralCode.trim(),
-        special_requests: otherInfo.trim(),
+        special_requests: `Room requirements: ${(document.getElementById('roomRequirements') as HTMLSelectElement).value}\n${otherInfo.trim()}`,
         accepted_privacy_terms: acceptedLegal,
         eligibility_confirmed: requiresEligibilityConfirmation ? confirmedEligibility : undefined,
         ...attribution,
@@ -864,6 +864,15 @@ export default function BookingForm({ selectedEventId, priceOverrides }: Booking
               className={inputClass}
             />
           </div>
+          <div className="md:col-span-2">
+  <label className={labelClass}>Room Requirements *</label>
+  <select required id="roomRequirements" className={inputClass}>
+    <option value="">Select room requirements...</option>
+    <option value="Shared room">Shared room</option>
+    <option value="Private room">Private room (+£150 per person)</option>
+    <option value="Mixed rooms">Combination of shared and private rooms</option>
+  </select>
+</div>
 
           <div className="md:col-span-2">
             <label className={labelClass}>Referral Code</label>
