@@ -51,7 +51,7 @@ export default function EventsGrid({ events, onSelectEvent }: EventsGridProps) {
                     </p>
                   )}
                   <p className="text-lg sm:text-xl lg:text-2xl font-serif font-black text-brand-red leading-none whitespace-nowrap">
-                    From {toDualCurrencyDisplay(event.price)}
+                    {toDualCurrencyDisplay(event.price)}
                   </p>
                 </div>
               </div>

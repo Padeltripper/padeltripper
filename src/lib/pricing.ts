@@ -18,6 +18,12 @@ export function toDualCurrencyDisplay(gbpValue: string): string {
   const gbpAmount = parseGbpAmount(gbpValue);
   if (gbpAmount == null) return gbpValue;
 
-  const eurAmount = Math.round((gbpAmount * GBP_TO_EUR) / 5) * 5;
+  const fixedEuroPrices: Record<number, number> = {
+  745: 865,
+  895: 1040,
+  150: 175,
+};
+
+const eurAmount = fixedEuroPrices[gbpAmount] ?? Math.round((gbpAmount * GBP_TO_EUR) / 5) * 5;
   return `${formatCurrency(gbpAmount, '£')} / ${formatCurrency(eurAmount, '€')}`;
 }
