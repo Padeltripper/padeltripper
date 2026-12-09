@@ -608,6 +608,7 @@ export default function BookingForm({ selectedEventId, priceOverrides }: Booking
   const selectedEventBasePriceGbp = selectedEventPrice
     ? Number(selectedEventPrice.replace(/[^0-9.]/g, ''))
     : null;
+  const roomSupplementGbp = roomRequirements === 'Private room' ? 150 : 0;
   const formatGbp = (value: number) => `£${Number.isInteger(value) ? value.toFixed(0) : value.toFixed(2)}`;
   const selectedEventOriginalPrice = selectedEvent
     ? (selectedEvent.originalPrice || (priceOverrides?.[selectedEvent.id] && priceOverrides[selectedEvent.id] !== selectedEvent.price ? selectedEvent.price : null))
@@ -945,7 +946,17 @@ export default function BookingForm({ selectedEventId, priceOverrides }: Booking
           </span>
         </label>
       </div>
-
+{selectedEventBasePriceGbp !== null && (
+  <div className="rounded-xl bg-stone-100 p-4 text-center">
+    <p>Estimated price per person</p>
+    <p className="text-2xl font-bold">
+      {formatGbp(selectedEventBasePriceGbp + roomSupplementGbp)}
+    </p>
+    <p className="text-sm">
+      Subject to availability and confirmation
+    </p>
+  </div>
+)}
       <button
         type="submit"
         disabled={status === 'loading'}
