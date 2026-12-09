@@ -729,7 +729,7 @@ export default function BookingForm({ selectedEventId, priceOverrides }: Booking
                   ? toDualCurrencyDisplay(formatGbp(selectedEventBasePriceGbp + 150))
                     : '£895 / €1040'}
                 </span>{' '}
-                <span className="text-stone-600">Have a whole room to yourself</span>
+                <span className="text-stone-600 font-bold"
               </p>
             </div>
           ) : (
