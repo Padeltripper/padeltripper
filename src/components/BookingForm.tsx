@@ -714,7 +714,7 @@ export default function BookingForm({ selectedEventId, priceOverrides }: Booking
                 )}
                 <span className="font-semibold text-brand-dark">
                   {selectedEventBasePriceGbp && Number.isFinite(selectedEventBasePriceGbp)
-                    ? `${formatGbp(selectedEventBasePriceGbp)} per person based on 2 sharing`
+                  ? `${toDualCurrencyDisplay(formatGbp(selectedEventBasePriceGbp))} per person based on 2 sharing`
                     : `${selectedEventPrice} per person based on 2 sharing`}
                 </span>
               </p>
@@ -726,8 +726,8 @@ export default function BookingForm({ selectedEventId, priceOverrides }: Booking
                 )}
                 <span className="font-semibold text-brand-dark">
                   {selectedEventBasePriceGbp && Number.isFinite(selectedEventBasePriceGbp)
-                    ? formatGbp(selectedEventBasePriceGbp + 150)
-                    : '£895'}
+                  ? toDualCurrencyDisplay(formatGbp(selectedEventBasePriceGbp + 150))
+                    : '£895 / €1040'}
                 </span>{' '}
                 <span className="text-stone-600">Have a whole room to yourself</span>
               </p>
@@ -950,7 +950,7 @@ export default function BookingForm({ selectedEventId, priceOverrides }: Booking
   <div className="rounded-xl bg-stone-100 p-4 text-center">
     <p>Estimated price per person</p>
     <p className="text-2xl font-bold">
-      {formatGbp(selectedEventBasePriceGbp + roomSupplementGbp)}
+      {toDualCurrencyDisplay(formatGbp(selectedEventBasePriceGbp + roomSupplementGbp))}
     </p>
     <p className="text-sm">
       Subject to availability and confirmation
