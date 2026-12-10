@@ -90,11 +90,11 @@ export default function HomePage() {
         <div className="relative z-10 max-w-7xl mx-auto px-6 w-full">
           <div className="max-w-3xl animate-[fadeUp_700ms_ease-out_both]">
             <h1 className="font-serif text-5xl md:text-7xl font-black text-white uppercase leading-[0.95] mb-8">
-              Ultimate padel retreats <br />
-              <span className="text-brand-red">in Alicante</span>
+            Fully hosted padel holidays <br />
+          <span className="text-brand-red">in Alicante, Spain</span>
             </h1>
             <p className="text-lg text-white/70 mb-7 max-w-lg leading-relaxed font-light">
-              Discover the fastest growing sport in the world in Spain, the home of padel. What&apos;s not to love?
+          Four days of padel, sunshine and great company. Come alone, with friends or as a group. We take care of the experience.
             </p>
             <div className="mb-9 grid max-w-xl grid-cols-2 gap-3">
               <div className="rounded-2xl border border-white/15 bg-black/25 px-4 py-3 backdrop-blur-sm">
