@@ -96,6 +96,12 @@ export default function HomePage() {
             <p className="text-lg text-white/70 mb-7 max-w-lg leading-relaxed font-light">
         Fully hosted four-day padel holidays in Spain. Professional coaching, social matches, sunshine and great company. Come alone or with friends.
             </p>
+            <div className="mb-5 space-y-2 text-sm font-medium text-white">
+  <p>
+    <span className="text-green-400">★★★★★</span> Five-star Trustpilot reviews
+  </p>
+  <p>✓ Financially protected through PTS</p>
+</div>
             <div className="mb-9 grid max-w-xl grid-cols-2 gap-3">
               <div className="rounded-2xl border border-white/15 bg-black/25 px-4 py-3 backdrop-blur-sm">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/45">Shared room</p>
