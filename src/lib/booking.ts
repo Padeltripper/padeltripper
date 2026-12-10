@@ -237,58 +237,73 @@ function buildCustomerHtml(booking: NormalizedBooking, paymentFlow: PaymentEmail
   const eventLabel = booking.event_name || `Event #${booking.event_id}`;
   const paymentParagraph =
     paymentFlow === 'deposit'
-      ? 'As soon as we receive these details, we&apos;ll send your invoice so you can secure your spot with the deposit and lock in your place.'
-      : 'As soon as we receive these details, we&apos;ll send your invoice and next steps to confirm your booking in full.';
+      ? 'Once availability is confirmed, we will send your booking details and deposit payment instructions.'
+      : 'Once availability is confirmed, we will send your booking details and full payment instructions.';
 
   return `
-<div style="font-family:Arial,Helvetica,sans-serif;background:#ffffff;padding:0;">
-  <div style="max-width:620px;margin:0 auto;background:#ffffff;border:1px solid #efefef;">
+<div style="font-family:Arial,Helvetica,sans-serif;background:#ffffff;">
+  <div style="max-width:620px;margin:0 auto;border:1px solid #efefef;">
     <div style="background:#111111;padding:22px 28px;border-bottom:4px solid #d64242;">
-      <img
-        src="https://padeltripper.com/images/logos/logo-landscape.png"
-        alt="Padel Tripper"
-        width="190"
-        style="display:block;width:190px;max-width:100%;height:auto;"
-      />
+      <img src="https://padeltripper.com/images/logos/logo-landscape.png" alt="Padel Tripper" width="190" style="display:block;max-width:100%;height:auto;" />
     </div>
-    <div style="padding:30px 28px 24px;">
-      <p style="margin:0 0 8px;color:#d64242;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;">Trip Enquiry Received</p>
-      <h2 style="font-size:32px;line-height:1.15;color:#101218;margin:0 0 14px;font-weight:800;">Thanks, ${escapeHtml(firstName)}!</h2>
-      <p style="margin:0 0 18px;color:#4e535b;font-size:18px;line-height:1.55;">Great choice. We&apos;re now checking final availability and preparing everything for your <strong style="color:#101218;">${escapeHtml(eventLabel)}</strong> trip.</p>
-      <div style="border:1px solid #e9e9e9;border-radius:10px;padding:14px 16px;margin:0 0 18px;">
-        <p style="margin:0;color:#3e444d;font-size:14px;line-height:1.55;"><strong style="color:#101218;">What happens next:</strong></p>
-        <p style="margin:8px 0 0;color:#4e535b;font-size:14px;line-height:1.55;">1. Reply with your home address if needed for the invoice.</p>
-        <p style="margin:4px 0 0;color:#4e535b;font-size:14px;line-height:1.55;">2. We send your invoice and booking details.</p>
-        <p style="margin:4px 0 0;color:#4e535b;font-size:14px;line-height:1.55;">3. We confirm all final trip information before arrival.</p>
+
+    <div style="padding:28px;color:#4e535b;font-size:16px;line-height:1.6;">
+      <p style="color:#d64242;font-size:12px;font-weight:bold;letter-spacing:1.5px;">ENQUIRY RECEIVED</p>
+
+      <h2 style="font-size:28px;color:#111111;margin:0 0 16px;">Thanks, ${escapeHtml(firstName)}!</h2>
+
+      <p>Thanks for getting in touch! We're delighted you're interested in joining us for a padel holiday in sunny Alicante.</p>
+
+      <div style="background:#f7f7f7;border:1px solid #e9e9e9;border-radius:10px;padding:18px;margin:22px 0;">
+        <h3 style="color:#111111;margin:0 0 12px;">Your holiday enquiry</h3>
+        <p style="margin:4px 0;"><strong>Holiday:</strong> ${escapeHtml(eventLabel)}</p>
+        <p style="margin:4px 0;"><strong>Number of players:</strong> ${booking.num_participants}</p>
       </div>
-      <div style="border:1px solid #e9e9e9;border-radius:10px;padding:18px 18px;margin:0 0 22px;">
-        <p style="margin:0;color:#4e535b;font-size:16px;line-height:1.6;">${paymentParagraph}</p>
+
+      <h3 style="color:#111111;">What's included in our standard holiday?</h3>
+
+      <ul style="padding-left:22px;line-height:1.8;">
+        <li>Three nights at the four-star Hotel Alicante Golf, including breakfast</li>
+        <li>Six hours of professional padel coaching</li>
+        <li>Six hours of organised social padel</li>
+        <li>Welcome drinks and gifts</li>
+        <li>Hosted group dinner</li>
+        <li>Social activities and personal hosting throughout your stay</li>
+      </ul>
+
+      <img src="https://padeltripper.com/images/tournament-oct-24.jpg" alt="Padel Tripper group in Alicante" width="564" style="display:block;width:100%;max-width:564px;height:auto;border-radius:10px;margin:24px 0;" />
+
+      <h3 style="color:#111111;">What happens next?</h3>
+
+      <p>${paymentParagraph}</p>
+
+      <div style="border-left:4px solid #d64242;background:#f7f7f7;padding:16px;margin:20px 0;">
+        <strong style="color:#111111;">Book with confidence</strong>
+        <p style="margin:8px 0 0;">Your holiday payments are financially protected through Protected Trust Services (PTS).</p>
       </div>
-      <div style="margin:0 0 20px;">
-        <img
-          src="https://padeltripper.com/images/tournament-oct-24.jpg"
-          alt="Padel Tripper group celebrating after a tournament in Alicante"
-          width="564"
-          style="display:block;width:100%;max-width:564px;height:auto;border-radius:12px;border:1px solid #ece7df;"
-        />
-      </div>
-      <p style="margin:0;color:#4e535b;font-size:16px;line-height:1.7;">If you have any questions in the meantime, reach us at <strong style="color:#101218;">hello@padeltripper.com</strong> or <strong style="color:#101218;">+44 7939870682</strong>.</p>
-      <div style="margin:26px 0 0;display:flex;align-items:center;gap:14px;">
-        <img
-          src="https://padeltripper.com/images/ollie.jpg"
-          alt="Ollie from Padel Tripper"
-          width="44"
-          height="44"
-          style="display:block;width:44px;height:44px;border-radius:999px;object-fit:cover;object-position:center 25%;border:1px solid #e6e6e6;"
-        />
-        <div>
-          <p style="margin:0;color:#101218;font-size:14px;font-weight:700;line-height:1.25;">Ollie · Padel Tripper</p>
-          <p style="margin:4px 0 0;color:#8a8f97;font-size:13px;">Founder</p>
-        </div>
-      </div>
+
+      <p><strong>Please wait until we've confirmed your booking before purchasing your flights.</strong></p>
+
+      <p>If you have any questions in the meantime, simply reply to this email or contact me directly on WhatsApp.</p>
+
+      <p style="margin:24px 0;">
+        <a href="https://wa.me/447939870682" style="background:#111111;color:#ffffff;padding:12px 20px;border-radius:6px;text-decoration:none;display:inline-block;font-weight:bold;">Contact Ollie on WhatsApp</a>
+      </p>
+
+      <p>Looking forward to welcoming you to Alicante!</p>
+
+      <img src="https://padeltripper.com/images/ollie.jpg" alt="Ollie from Padel Tripper" width="60" height="60" style="border-radius:50%;object-fit:cover;" />
+
+      <p style="margin:8px 0 0;color:#111111;"><strong>Ollie</strong><br>Founder | Padel Tripper</p>
+
+      <p style="font-size:14px;">
+        WhatsApp: +44 7939 870682<br>
+        <a href="https://padeltripper.com" style="color:#d64242;">www.padeltripper.com</a>
+      </p>
     </div>
-    <div style="background:#ffffff;border-top:1px solid #efefef;padding:14px 28px;">
-      <p style="margin:0;color:#9aa0a8;font-size:12px;line-height:1.5;">Padel Tripper · Alicante, Spain</p>
+
+    <div style="background:#111111;padding:16px 28px;">
+      <p style="margin:0;color:#ffffff;font-size:12px;">Padel Tripper · Alicante, Spain</p>
     </div>
   </div>
 </div>`;
@@ -537,7 +552,7 @@ export async function handleBookingRequest(request: Request, env: BookingEnv): P
         to: booking.email,
         cc: opsEmail,
         reply_to: opsEmail,
-        subject: 'Your Alicante trip is almost ready — just one quick step!',
+      subject: 'Thanks for your Padel Tripper enquiry! 🎾',
         html: customerHtml,
       })]);
       if (customerEmailResult[0]?.status === 'rejected') {
@@ -652,7 +667,7 @@ export async function handleBookingRequest(request: Request, env: BookingEnv): P
         to: booking.email,
         cc: opsEmail,
         reply_to: opsEmail,
-        subject: 'Your Alicante trip is almost ready — just one quick step!',
+      subject: 'Thanks for your Padel Tripper enquiry! 🎾',
         html: customerHtml,
       })]);
       if (customerEmailResult[0]?.status === 'rejected') {
@@ -681,7 +696,7 @@ export async function handleBookingRequest(request: Request, env: BookingEnv): P
         to: booking.email,
         cc: opsEmail,
         reply_to: opsEmail,
-        subject: 'Your Alicante trip is almost ready — just one quick step!',
+        subject: 'Thanks for your Padel Tripper enquiry! 🎾',
         html: customerHtml,
       }),
     ]);
