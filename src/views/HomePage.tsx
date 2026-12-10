@@ -60,7 +60,7 @@ export default function HomePage() {
   return (
     <main>
       {/* Hero Section */}
-      <section className="relative h-screen flex items-center overflow-hidden" aria-label="Padel holidays Spain hero">
+      <section className="relative min-h-screen flex items-center overflow-hidden pt-28 pb-12 md:pt-24 md:pb-12" aria-label="Padel holidays Spain hero">
         <div className="absolute inset-0 z-0">
           <Image
             src="/images/foto-movil-1.jpeg"
@@ -89,12 +89,12 @@ export default function HomePage() {
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 w-full">
           <div className="max-w-3xl animate-[fadeUp_700ms_ease-out_both]">
-            <h1 className="font-serif text-5xl md:text-7xl font-black text-white uppercase leading-[0.95] mb-8">
-            Fully hosted padel holidays <br />
-          <span className="text-brand-red">in Alicante, Spain</span>
+            <h1 className="font-serif text-4xl md:text-7xl font-black text-white uppercase leading-tight mb-5 md:mb-8">
+          Padel holidays <br />
+      <span className="text-brand-red">in Alicante</span>
             </h1>
             <p className="text-lg text-white/70 mb-7 max-w-lg leading-relaxed font-light">
-          Four days of padel, sunshine and great company. Come alone, with friends or as a group. We take care of the experience.
+        Fully hosted four-day padel holidays in Spain. Professional coaching, social matches, sunshine and great company. Come alone or with friends.
             </p>
             <div className="mb-9 grid max-w-xl grid-cols-2 gap-3">
               <div className="rounded-2xl border border-white/15 bg-black/25 px-4 py-3 backdrop-blur-sm">
