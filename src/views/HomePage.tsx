@@ -58,9 +58,9 @@ export default function HomePage() {
   }, [showTrustpilot]);
 
   return (
-    <main>
+    <main className="flex flex-col">
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center overflow-hidden pt-28 pb-12 md:pt-24 md:pb-12" aria-label="Padel holidays Spain hero">
+      <section className="order-first relative min-h-screen flex items-center overflow-hidden pt-28 pb-12 md:pt-24 md:pb-12" aria-label="Padel holidays Spain hero">
         <div className="absolute inset-0 z-0">
           <Image
             src="/images/foto-movil-1.jpeg"
@@ -275,7 +275,7 @@ export default function HomePage() {
       </section>
 
       {/* Trip Video */}
-      <section className="bg-brand-light px-6 pt-20 pb-32 md:pt-24 md:pb-40" aria-label="Watch the Padel Tripper experience">
+      <section className="order-first bg-brand-light px-6 py-12 md:py-20" aria-label="Watch the Padel Tripper experience">
         <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-14">
           <div>
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-brand-red">The Trip Experience</p>
@@ -536,7 +536,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div ref={trustpilotTriggerRef} className="pt-6 md:pt-8 bg-white">
+      <div ref={trustpilotTriggerRef} className="order-[-1] pt-6 md:pt-8 bg-white">
         {showTrustpilot ? (
           <TrustpilotReviewHighlights />
         ) : (
