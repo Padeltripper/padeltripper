@@ -246,7 +246,7 @@ export default function HomePage() {
                     </div>
                   </div>
                   <Link
-                    href={event.status === 'Sold Out' ? '/events' : '/events#booking'}
+                    href={event.status === 'Sold Out' ? '/events' : `/events?event=${event.id}#booking`}
                     className={`block w-full py-3.5 text-center font-semibold uppercase tracking-widest text-xs rounded-full transition-all duration-300 mt-auto ${
                       event.status === 'Sold Out'
                         ? 'bg-stone-300 text-stone-600 hover:bg-stone-300'

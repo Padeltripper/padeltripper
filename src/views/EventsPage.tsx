@@ -54,6 +54,8 @@ export default function EventsPage() {
   const activeGalleryPhoto = bookingGallery[activeBookingPhoto];
 
   useEffect(() => {
+    const eventId = new URLSearchParams(window.location.search).get('event');
+if (eventId) setSelectedEventId(Number(eventId));
     if (window.location.hash === '#booking') {
       setTimeout(() => {
         document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' });
