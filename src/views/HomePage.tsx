@@ -60,7 +60,7 @@ export default function HomePage() {
   return (
     <main>
       {/* Hero Section */}
-      <section className="relative h-screen flex items-center overflow-hidden" aria-label="Padel holidays Spain hero">
+      <section className="relative min-h-screen flex items-center overflow-hidden pt-28 pb-12 md:pt-24 md:pb-12" aria-label="Padel holidays Spain hero">
         <div className="absolute inset-0 z-0">
           <Image
             src="/images/foto-movil-1.jpeg"
@@ -89,14 +89,20 @@ export default function HomePage() {
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 w-full">
           <div className="max-w-3xl animate-[fadeUp_700ms_ease-out_both]">
-            <h1 className="font-serif text-5xl md:text-7xl font-black text-white uppercase leading-[0.95] mb-8">
-              Ultimate padel retreats <br />
-              <span className="text-brand-red">in Alicante</span>
+            <h1 className="font-serif text-4xl md:text-7xl font-black text-white uppercase leading-tight mb-5 md:mb-8">
+          Padel holidays <br />
+      <span className="text-brand-red">in Alicante</span>
             </h1>
-            <p className="text-lg text-white/70 mb-7 max-w-lg leading-relaxed font-light">
-              Discover the fastest growing sport in the world in Spain, the home of padel. What&apos;s not to love?
+            <p className="text-lg text-white/70 mb-4 md:mb-7 max-w-lg leading-relaxed font-light">
+        Fully hosted four-day padel holidays in Spain. Professional coaching, social matches, sunshine and great company. Come alone or with friends.
             </p>
-            <div className="mb-9 grid max-w-xl grid-cols-2 gap-3">
+            <div className="mb-3 md:mb-5 space-y-2 text-sm font-medium text-white">
+  <p>
+    <span className="text-green-400">★★★★★</span> Five-star Trustpilot reviews
+  </p>
+  <p>✓ Financially protected through PTS</p>
+</div>
+            <div className="mb-4 md:mb-9 grid max-w-xl grid-cols-2 gap-3">
               <div className="rounded-2xl border border-white/15 bg-black/25 px-4 py-3 backdrop-blur-sm">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/45">Shared room</p>
               <p className="mt-1 font-serif text-2xl font-black text-white">£745pp / €865pp</p>
