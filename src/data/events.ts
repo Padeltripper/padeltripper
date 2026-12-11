@@ -263,9 +263,11 @@ export const ALL_EVENTS: PadelEvent[] = [
   },
   {
     id: 103,
-    startDate: '2027-04-13',
-    date: '13th - 16th April 2027',
-    dateShort: 'Apr 13–16',
+    startDate: '2027-04-20',
+date: '20th – 23rd April 2027',
+dateShort: 'Apr 20–23',
+    
+    
     nights: 3,
     status: 'Available',
     price: '£745.00',
@@ -278,9 +280,10 @@ export const ALL_EVENTS: PadelEvent[] = [
   },
   {
     id: 104,
-    startDate: '2027-05-11',
-    date: '11th - 14th May 2027',
-    dateShort: 'May 11–14',
+    startDate: '2027-05-18',
+date: '18th – 21st May 2027',
+dateShort: 'May 18–21',
+    
     nights: 3,
     status: 'Available',
     price: '£745.00',
