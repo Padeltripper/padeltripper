@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'motion/react';
-import { ArrowRight, Building2, Sparkles, Trophy, WavesLadder } from 'lucide-react';
+import { ArrowRight, Sparkles } from 'lucide-react';
 
 export default function VenuesPage() {
   return (
@@ -11,8 +11,8 @@ export default function VenuesPage() {
       <section className="relative h-[50vh] min-h-[400px] flex items-end overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
-            src="/images/venues/Montemar-pistas.jpg"
-            alt="Professional padel courts at Club Montemar in Alicante"
+            src="/images/group-photo.jpg"
+            alt="Padel Tripper guests together in Alicante"
             fill
             className="object-cover object-center brightness-[0.32]"
             priority
@@ -27,114 +27,34 @@ export default function VenuesPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <p className="text-brand-red font-semibold uppercase tracking-[0.3em] text-xs mb-4">Coaches & Venues</p>
-            <h1 className="font-serif text-4xl md:text-6xl font-black text-white uppercase mb-4 max-w-4xl md:whitespace-nowrap">
-              World-Class <span className="text-brand-red">Padel Partners</span>
+            <p className="text-brand-red font-semibold uppercase tracking-[0.3em] text-xs mb-4">Play &amp; Stay</p>
+            <h1 className="font-serif text-4xl md:text-6xl font-black text-white uppercase mb-4 max-w-4xl">
+              Where You&apos;ll <span className="text-brand-red">Play &amp; Stay</span>
             </h1>
-            <p className="text-white/60 max-w-2xl text-lg font-light">
-              Train at elite clubs, enjoy social games in iconic Spanish courts, and stay in a premium 4-star hotel designed for a seamless Alicante experience.
+            <p className="text-white max-w-2xl text-lg font-normal">
+              Discover the clubs, courts and hotel behind our Alicante padel holidays. We&apos;ll take care of the organisation so you can enjoy your time on and off the court.
             </p>
           </motion.div>
         </div>
       </section>
 
-      <section className="py-12 md:py-14 px-6 bg-white border-b border-stone-200/70">
-        <div className="max-w-7xl mx-auto grid sm:grid-cols-3 gap-4">
-          <div className="rounded-2xl border border-stone-200 bg-brand-light p-5">
-            <p className="text-[10px] uppercase tracking-[0.22em] text-stone-500 mb-2">Coaching Standard</p>
-            <p className="font-serif text-2xl font-black text-brand-dark">Elite Club Selection</p>
-            <p className="text-sm text-stone-600 mt-2">Sessions delivered across our trusted network of high-performance clubs in Alicante.</p>
-          </div>
-          <div className="rounded-2xl border border-stone-200 bg-brand-light p-5">
-            <p className="text-[10px] uppercase tracking-[0.22em] text-stone-500 mb-2">Social Standard</p>
-            <p className="font-serif text-2xl font-black text-brand-dark">Prestige Clubs</p>
-            <p className="text-sm text-stone-600 mt-2">Authentic Spanish social padel atmosphere at one of Alicante&apos;s top venues.</p>
-          </div>
-          <div className="rounded-2xl border border-stone-200 bg-brand-light p-5">
-            <p className="text-[10px] uppercase tracking-[0.22em] text-stone-500 mb-2">Hospitality Standard</p>
-            <p className="font-serif text-2xl font-black text-brand-dark">4* Premium Stay</p>
-            <p className="text-sm text-stone-600 mt-2">Comfortable rooms, breakfast included, and a smooth base for the full trip.</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-20 md:py-24 px-6 bg-[#f7f5f1] border-b border-stone-200/70">
+      <section className="py-16 md:py-24 px-6 bg-brand-light border-b border-stone-200/70">
         <div className="max-w-7xl mx-auto">
-          <div className="mb-8">
-            <p className="text-brand-red font-semibold uppercase tracking-[0.3em] text-xs mb-3">Training Environments</p>
-            <h2 className="font-serif text-3xl md:text-4xl font-black uppercase text-brand-dark">
-              Elite <span className="text-brand-red">Partner Clubs</span>
-            </h2>
-            <p className="text-stone-600 leading-relaxed mt-4 max-w-3xl">
-              We run a curated selection of clubs within 5 minutes of the hotel, so your schedule stays smooth while
-              training standards remain consistently high.
-            </p>
+          <div className="mb-10 max-w-3xl">
+            <p className="text-brand-red font-semibold uppercase tracking-[0.3em] text-xs mb-3">Six hours of coaching</p>
+            <h2 className="font-serif text-3xl md:text-4xl font-black uppercase text-brand-dark mb-5">Where You&apos;ll <span className="text-brand-red">Train</span></h2>
+            <p className="text-stone-600 leading-relaxed">Being based in Alicante, we know the local padel community and its clubs well. We can arrange coaching at Club Montemar or Club Social Padel Pau 5, with sessions designed to help you improve your game and enjoy your time on court.</p>
+            <p className="text-stone-600 leading-relaxed mt-4">For private groups, we&apos;re happy to discuss your preferred club or coach and tailor the holiday to suit you, subject to availability. We&apos;ll confirm your coaching arrangements before booking.</p>
           </div>
-
-          <div className="grid lg:grid-cols-2 gap-8 md:gap-10">
-            <motion.article
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              className="group"
-            >
-              <div className="relative rounded-2xl overflow-hidden border border-stone-200 shadow-sm">
-                <Image
-                  src="/images/venues/montemar.jpg"
-                  alt="Club Montemar training environment in Alicante"
-                  width={1400}
-                  height={900}
-                  className="w-full h-[290px] md:h-[340px] object-cover object-center group-hover:scale-[1.02] transition-transform duration-500"
-                  sizes="(max-width: 1024px) 100vw, 48vw"
-                />
-              </div>
-              <div className="pt-4 md:pt-5">
-                <div className="inline-flex items-center gap-3 mb-4">
-                  <span className="bg-brand-red/10 text-brand-red px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] rounded">
-                    Training Academy
-                  </span>
-                </div>
-                <h3 className="font-serif text-3xl md:text-4xl font-black text-brand-dark leading-tight mb-4">
-                  Technical <span className="text-brand-red">Training Clubs</span>
-                </h3>
-                <p className="text-stone-600 leading-relaxed">
-                  Focused technical sessions in a proven high-performance setting. This is where tactical clarity, cleaner shot selection and match-ready patterns are built step by step.
-                </p>
-              </div>
-            </motion.article>
-
-            <motion.article
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ delay: 0.05 }}
-              className="group"
-            >
-              <div className="relative rounded-2xl overflow-hidden border border-stone-200 shadow-sm">
-                <Image
-                  src="/images/pitu-losada-coach-hd.jpg"
-                  alt="Pitu Losada at the training academy"
-                  width={1400}
-                  height={900}
-                  className="w-full h-[290px] md:h-[340px] object-cover object-[center_0%] group-hover:scale-[1.02] transition-transform duration-500"
-                  sizes="(max-width: 1024px) 100vw, 48vw"
-                />
-              </div>
-              <div className="pt-4 md:pt-5">
-                <div className="inline-flex items-center gap-3 mb-4">
-                  <span className="bg-brand-dark/10 text-brand-dark px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] rounded">
-                    Elite Methodology
-                  </span>
-                </div>
-                <h3 className="font-serif text-3xl md:text-4xl font-black text-brand-dark leading-tight mb-4">
-                  Proven <span className="text-brand-red">Coaching Methods</span>
-                </h3>
-                <p className="text-stone-600 leading-relaxed">
-                  We use structured, high-performance coaching principles with clear feedback and practical progression,
-                  so players improve from day one in every training block.
-                </p>
-              </div>
-            </motion.article>
+          <div className="grid md:grid-cols-2 gap-8">
+            <article className="rounded-3xl overflow-hidden border border-stone-200 bg-white">
+              <Image src="/images/venues/montemar.jpg" alt="Club Montemar in Alicante" width={1400} height={900} sizes="(max-width: 768px) 100vw, 48vw" className="w-full h-64 md:h-80 object-cover" />
+              <div className="p-6"><h3 className="font-serif text-2xl font-black text-brand-dark mb-3">Club Montemar</h3><p className="text-stone-600 leading-relaxed">An established Alicante club and a familiar setting for many of our returning groups. If you&apos;ve enjoyed training here before, we can discuss arranging your next visit.</p></div>
+            </article>
+            <article className="rounded-3xl overflow-hidden border border-stone-200 bg-white">
+              <div className="h-64 md:h-80 bg-brand-dark flex items-center justify-center px-6 text-center"><p className="font-serif text-3xl font-black text-white">Club Social Padel <span className="text-brand-red">Pau 5</span></p></div>
+              <div className="p-6"><h3 className="font-serif text-2xl font-black text-brand-dark mb-3">Club Social Padel Pau 5</h3><p className="text-stone-600 leading-relaxed">A local Alicante padel club where we can arrange professional coaching focused on technique, tactics and building confidence on court.</p></div>
+            </article>
           </div>
         </div>
       </section>
@@ -147,34 +67,17 @@ export default function VenuesPage() {
             viewport={{ once: true, amount: 0.3 }}
             className="order-2 lg:order-1"
           >
-            <p className="text-brand-red font-semibold uppercase tracking-[0.3em] text-xs mb-4">Social Play Venue</p>
+            <p className="text-brand-red font-semibold uppercase tracking-[0.3em] text-xs mb-4">Six hours of social matches</p>
             <h2 className="font-serif text-3xl md:text-4xl font-black uppercase text-brand-dark mb-5">
               Bela <span className="text-brand-red">Padel Center</span>
             </h2>
             <p className="text-stone-600 leading-relaxed mb-6">
-              Our social matches are hosted at Bela, one of Spain&apos;s most prestigious clubs. It gives you the true Spanish padel atmosphere while still keeping the trip structure smooth and high quality.
+              Put your coaching into practice at Bela Padel Center with six hours of organised social matches. We arrange the games so you can play with different people and enjoy the friendly atmosphere.
             </p>
             <p className="text-stone-600 leading-relaxed mb-6">
-              After coaching, this is where everything comes together. You play competitive but friendly matches, build rhythm with different partners, and enjoy the same social energy that made Alicante Social Padel grow into a thriving community.
+              Whether you travel alone or with friends, we&apos;ll help you settle in and enjoy the social side of padel.
             </p>
 
-            <div className="grid sm:grid-cols-3 gap-3">
-              <div className="rounded-xl border border-stone-200 bg-brand-light p-4">
-                <Trophy size={16} className="text-brand-red mb-2" />
-                <p className="text-xs uppercase tracking-widest text-stone-500">Prestige</p>
-                <p className="font-semibold text-brand-dark text-sm mt-1">Top Spanish club environment</p>
-              </div>
-              <div className="rounded-xl border border-stone-200 bg-brand-light p-4">
-                <Building2 size={16} className="text-brand-red mb-2" />
-                <p className="text-xs uppercase tracking-widest text-stone-500">Facilities</p>
-                <p className="font-semibold text-brand-dark text-sm mt-1">Premium courts and social areas</p>
-              </div>
-              <div className="rounded-xl border border-stone-200 bg-brand-light p-4">
-                <WavesLadder size={16} className="text-brand-red mb-2" />
-                <p className="text-xs uppercase tracking-widest text-stone-500">Vibe</p>
-                <p className="font-semibold text-brand-dark text-sm mt-1">Competitive and relaxed balance</p>
-              </div>
-            </div>
           </motion.div>
 
           <motion.div
@@ -211,10 +114,10 @@ export default function VenuesPage() {
               4* Hotel <span className="text-brand-red">Alicante Golf</span>
             </h2>
             <p className="text-stone-600 leading-relaxed">
-              Spacious rooms, quality breakfast, and a premium base that keeps you close to coaching, social padel and Alicante&apos;s coastline.
+              After a day on court, relax at our four-star hotel. Breakfast is included, and you&apos;re close to local restaurants, bars and San Juan beach.
             </p>
             <p className="text-stone-600 leading-relaxed mt-4">
-              We chose this hotel because it matches the full Padel Tripper standard: practical location, reliable comfort, and the right atmosphere to recover well and enjoy the trip beyond the court.
+              We chose this hotel as a comfortable base for your holiday, with time to relax between sessions and get to know the rest of the group.
             </p>
           </motion.div>
 
@@ -288,9 +191,9 @@ export default function VenuesPage() {
             <div className="pt-8 md:pt-9">
               <div className="rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4 md:px-6 md:py-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.22em] text-white/40 mb-1">Included Standard</p>
+                  <p className="text-[10px] uppercase tracking-[0.22em] text-white/40 mb-1">What&apos;s included</p>
                   <p className="text-white font-medium">4* accommodation with B&amp;B included, close to clubs and social spots.</p>
-                  <p className="text-white/65 text-sm mt-1">Designed so your days feel effortless: play, recover, repeat.</p>
+                  <p className="text-white/65 text-sm mt-1">Our team is on hand throughout your holiday.</p>
                 </div>
                 <Sparkles size={18} className="text-brand-red shrink-0" />
               </div>
@@ -304,18 +207,19 @@ export default function VenuesPage() {
           <div className="max-w-2xl">
             <p className="text-brand-red font-semibold uppercase tracking-[0.3em] text-xs mb-3">Ready To Join</p>
             <h3 className="font-serif text-2xl md:text-3xl font-black uppercase text-brand-dark mb-3">
-              Secure Your Spot For The Next <span className="text-brand-red">Padel Trip</span>
+              Your Next <span className="text-brand-red">Padel Holiday</span> Starts Here
             </h3>
-            <p className="text-stone-600 leading-relaxed">Choose your date, request your quotation, and we&apos;ll handle the rest.</p>
+            <p className="text-stone-600 leading-relaxed">Four days of padel, sunshine and great company. From £745pp, including four-star accommodation and 12 hours of padel. Fully hosted, with five-star Trustpilot reviews and PTS financial protection.</p>
           </div>
-          <div>
+          <div className="flex flex-col gap-3">
             <Link
-              href="/events#booking"
+              href="/events"
               className="inline-flex items-center gap-2 rounded-full bg-brand-red px-8 py-3 text-xs font-semibold uppercase tracking-widest text-white hover:bg-brand-dark transition-colors"
             >
-              Book Your Trip
+              View Holiday Dates
               <ArrowRight size={14} />
             </Link>
+            <Link href="/tailored-events" className="inline-flex items-center justify-center rounded-full border border-brand-red px-6 py-3 text-xs font-semibold uppercase tracking-widest text-brand-red hover:bg-brand-red hover:text-white transition-colors">Organise a Private Group Trip</Link>
           </div>
         </div>
       </section>
