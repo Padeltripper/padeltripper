@@ -106,7 +106,7 @@ export default function Navbar() {
             isActive('/venues')
               ? (showTransparent ? "text-white font-bold" : "text-brand-dark font-bold")
               : (showTransparent ? "text-white/80 hover:text-white" : "text-stone-500 hover:text-brand-dark")
-          )}>Venues</Link>
+          )}>Play &amp; Stay</Link>
           <Link href="/partners" className={cn(
             "transition-colors duration-300",
             isActive('/partners')
@@ -158,7 +158,7 @@ export default function Navbar() {
               "block rounded-lg px-3 py-2.5 text-sm font-semibold uppercase tracking-wider transition-colors",
               isActive('/venues') ? "bg-stone-100 text-brand-dark font-bold" : "text-stone-600 hover:bg-stone-100 hover:text-brand-dark"
             )}>
-              Venues
+              Play &amp; Stay
             </Link>
             <Link href="/partners" className={cn(
               "block rounded-lg px-3 py-2.5 text-sm font-semibold uppercase tracking-wider transition-colors",
