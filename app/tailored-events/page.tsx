@@ -3,18 +3,18 @@ import TailoredEventsPage from '@/src/views/TailoredEventsPage';
 import { SITE_URL } from '@/src/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Tailored Padel Events',
+  title: 'Private Padel Holidays in Alicante',
   description:
-    'Design your own tailored Padel Tripper experience in Alicante. Ideal for private groups, clubs, celebrations and bespoke padel getaways.',
+    'Plan a fully hosted private padel holiday in Alicante, Spain, with coaching, social play and accommodation for friends, clubs and coaching groups.',
   alternates: {
     canonical: '/tailored-events',
   },
   openGraph: {
     type: 'website',
     url: `${SITE_URL}/tailored-events`,
-    title: 'Tailored Padel Events | Padel Tripper',
+    title: 'Private Padel Holidays in Alicante | Padel Tripper',
     description:
-      'Create your custom Padel Tripper holiday with coaching, social play and tailored group options in Alicante.',
+      'Plan a private padel holiday in Alicante with coaching, social play, accommodation and group hosting.',
     images: [
       {
         url: '/images/padel-coaching-session.jpg',
@@ -26,9 +26,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Tailored Padel Events | Padel Tripper',
+    title: 'Private Padel Holidays in Alicante | Padel Tripper',
     description:
-      'Create your custom Padel Tripper holiday with coaching, social play and tailored group options in Alicante.',
+      'Plan a private padel holiday in Alicante with coaching, social play, accommodation and group hosting.',
     images: ['/images/padel-coaching-session.jpg'],
   },
 };
