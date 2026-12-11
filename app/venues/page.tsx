@@ -3,33 +3,33 @@ import VenuesPage from '@/src/views/VenuesPage';
 import { SITE_URL } from '@/src/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Coaches & Venues',
+  title: 'Play & Stay',
   description:
-    'Discover where Padel Tripper takes place in Alicante: elite coaching at Club Montemar, social games at Bela Padel Center, and 4-star stays at Hotel Alicante Golf.',
+    'Explore coaching options at Club Montemar and Club Social Padel Pau 5, social matches at Bela Padel Center and four-star accommodation at Hotel Alicante Golf.',
   alternates: {
     canonical: '/venues',
   },
   openGraph: {
     type: 'website',
     url: `${SITE_URL}/venues`,
-    title: 'Coaches & Venues | Padel Tripper',
+    title: 'Play & Stay | Padel Tripper',
     description:
-      'Explore the training clubs and premium hotel behind the Padel Tripper experience in Alicante.',
+      'Discover where you can play and stay on a fully hosted Padel Tripper holiday in Alicante.',
     images: [
       {
-        url: '/images/venues/Montemar-pistas.jpg',
+        url: '/images/group-photo.jpg',
         width: 1200,
         height: 630,
-        alt: 'Padel Tripper coaching courts in Alicante',
+        alt: 'Padel Tripper guests in Alicante',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Coaches & Venues | Padel Tripper',
+    title: 'Play & Stay | Padel Tripper',
     description:
-      'Explore the training clubs and premium hotel behind the Padel Tripper experience in Alicante.',
-    images: ['/images/venues/Montemar-pistas.jpg'],
+      'Discover where you can play and stay on a fully hosted Padel Tripper holiday in Alicante.',
+    images: ['/images/group-photo.jpg'],
   },
 };
 
@@ -47,7 +47,7 @@ export default function Page() {
       {
         '@type': 'ListItem',
         position: 2,
-        name: 'Coaches & Venues',
+        name: 'Play & Stay',
         item: `${SITE_URL}/venues`,
       },
     ],
@@ -56,7 +56,7 @@ export default function Page() {
   const venuesPageSchema = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
-    name: 'Coaches & Venues',
+    name: 'Play & Stay',
     url: `${SITE_URL}/venues`,
     description:
       'Training clubs, social padel venues and accommodation used by Padel Tripper in Alicante, Spain.',
@@ -82,7 +82,7 @@ export default function Page() {
       },
       {
         '@type': 'SportsActivityLocation',
-        name: 'Padel Tripper training clubs',
+        name: 'Club Montemar and Club Social Padel Pau 5',
         sport: 'Padel',
         address: {
           '@type': 'PostalAddress',
@@ -103,10 +103,10 @@ export default function Page() {
         position: 1,
         item: {
           '@type': 'SportsActivityLocation',
-          name: 'Padel Tripper training clubs',
+          name: 'Club Montemar and Club Social Padel Pau 5',
           sport: 'Padel',
           description:
-            'Curated high-performance padel clubs in Alicante used for technical coaching sessions during Padel Tripper holidays.',
+            'Coaching venue options in Alicante, subject to availability and group requirements.',
           address: {
             '@type': 'PostalAddress',
             addressLocality: 'Alicante',
