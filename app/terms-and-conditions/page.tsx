@@ -42,7 +42,7 @@ export default function TermsAndConditionsPage() {
 
           <section>
             <h2 className="font-serif text-2xl font-bold text-brand-dark mb-3">4. Payments</h2>
-            <p>A £150 deposit per person is normally required. The balance is due 30 days before arrival; bookings within 30 days require full payment. If payment is overdue we may cancel after reasonable notice, subject to the cancellation terms below.</p>
+            <p>A £150 deposit per person is normally required. The balance is due 90 days before arrival; bookings within 90 days require full payment. If payment is overdue we may cancel after reasonable notice, subject to the cancellation terms below.</p>
           </section>
 
           <section>
