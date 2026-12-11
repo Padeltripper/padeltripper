@@ -31,7 +31,7 @@ export default function AboutPage() {
           <h1 className="font-serif text-4xl md:text-6xl font-black text-white uppercase mb-4 max-w-3xl">
             Padel Tripper <span className="text-brand-red">Story</span>
           </h1>
-          <p className="text-white/50 max-w-2xl text-lg font-light">
+          <p className="text-white max-w-2xl text-lg font-normal">
             Built from a real Alicante padel community into premium trips for players who want great coaching, social games and a seamless experience.
           </p>
         </motion.div>
