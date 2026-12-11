@@ -43,17 +43,17 @@ export default function VenuesPage() {
           <div className="mb-10 max-w-3xl">
             <p className="text-brand-red font-semibold uppercase tracking-[0.3em] text-xs mb-3">Six hours of coaching</p>
             <h2 className="font-serif text-3xl md:text-4xl font-black uppercase text-brand-dark mb-5">Where You&apos;ll <span className="text-brand-red">Train</span></h2>
-            <p className="text-stone-600 leading-relaxed">Being based in Alicante, we know the local padel community and its clubs well. We can arrange coaching at Club Montemar or Club Social Padel Pau 5, with sessions designed to help you improve your game and enjoy your time on court.</p>
+            <p className="text-stone-600 leading-relaxed">Being based in Alicante, we know the local padel community and its clubs well. We can arrange coaching at Club Social Padel Pau 5 or Club Montemar, with sessions designed to help you improve your game and enjoy your time on court.</p>
             <p className="text-stone-600 leading-relaxed mt-4">For private groups, we&apos;re happy to discuss your preferred club or coach and tailor the holiday to suit you, subject to availability. We&apos;ll confirm your coaching arrangements before booking.</p>
           </div>
           <div className="grid md:grid-cols-2 gap-8">
             <article className="rounded-3xl overflow-hidden border border-stone-200 bg-white">
-              <Image src="/images/venues/montemar.jpg" alt="Club Montemar in Alicante" width={1400} height={900} sizes="(max-width: 768px) 100vw, 48vw" className="w-full h-64 md:h-80 object-cover" />
-              <div className="p-6"><h3 className="font-serif text-2xl font-black text-brand-dark mb-3">Club Montemar</h3><p className="text-stone-600 leading-relaxed">An established Alicante club and a familiar setting for many of our returning groups. If you&apos;ve enjoyed training here before, we can discuss arranging your next visit.</p></div>
-            </article>
-            <article className="rounded-3xl overflow-hidden border border-stone-200 bg-white">
               <div className="h-64 md:h-80 bg-brand-dark flex items-center justify-center px-6 text-center"><p className="font-serif text-3xl font-black text-white">Club Social Padel <span className="text-brand-red">Pau 5</span></p></div>
               <div className="p-6"><h3 className="font-serif text-2xl font-black text-brand-dark mb-3">Club Social Padel Pau 5</h3><p className="text-stone-600 leading-relaxed">A local Alicante padel club where we can arrange professional coaching focused on technique, tactics and building confidence on court.</p></div>
+            </article>
+            <article className="rounded-3xl overflow-hidden border border-stone-200 bg-white">
+              <Image src="/images/venues/montemar.jpg" alt="Club Montemar in Alicante" width={1400} height={900} sizes="(max-width: 768px) 100vw, 48vw" className="w-full h-64 md:h-80 object-cover" />
+              <div className="p-6"><h3 className="font-serif text-2xl font-black text-brand-dark mb-3">Club Montemar</h3><p className="text-stone-600 leading-relaxed">An established Alicante club and a familiar setting for many of our returning groups. If you&apos;ve enjoyed training here before, we can discuss arranging your next visit.</p></div>
             </article>
           </div>
         </div>
