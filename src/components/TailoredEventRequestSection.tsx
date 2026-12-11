@@ -223,7 +223,7 @@ export default function TailoredEventRequestSection() {
                     <input
                       type="text"
                       className="w-full px-4 py-3.5 bg-white border border-stone-200 rounded-xl focus:border-brand-red focus:outline-none transition-colors text-sm"
-                      placeholder="e.g. e.g. Late June, flexible on exact dates"
+                      placeholder="e.g. Late June, flexible on exact dates"
                       value={tailorData.dates}
                       onChange={e => setTailorData({ ...tailorData, dates: e.target.value })}
                     />
