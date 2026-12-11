@@ -59,7 +59,7 @@ export default function Footer() {
               <li>
                 <Link href="/venues" className="text-white/60 hover:text-white transition-colors text-sm flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-brand-red shrink-0" />
-                  Coaches & Venues
+                  Play &amp; Stay
                 </Link>
               </li>
               <li>
