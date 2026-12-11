@@ -53,7 +53,6 @@ export default function TailoredEventRequestSection() {
 
       setTailorData(initialTailorData);
       setIsTailorSubmitted(true);
-      setTimeout(() => setIsTailorSubmitted(false), 5000);
     } catch (error) {
       setTailorError(error instanceof Error ? error.message : 'We could not send your request right now. Please try again.');
     } finally {
@@ -82,20 +81,20 @@ export default function TailoredEventRequestSection() {
           <div>
             <p className="text-brand-red font-semibold uppercase tracking-[0.3em] text-xs mb-4">Bespoke Experiences</p>
             <h2 className="font-serif text-4xl md:text-5xl font-black uppercase leading-tight mb-6">
-              Tailor Your Own <span className="text-brand-red">Padel Tripper Experience</span>
+              Your Group. <span className="text-brand-red">Your Padel Holiday.</span>
             </h2>
             <div className="space-y-3 text-stone-500 leading-relaxed mb-7">
               <p>
-                Design your own Padel Tripper holiday built around our popular 4-day padel experience.
+                Whether you’re organising a trip for friends, your club or your coaching clients, we can build a private holiday around our four-day Alicante format.
               </p>
               <p>
-                Our typical trip includes 6 hours of professional coaching plus as much social padel as your group can handle.
+                Our typical package includes hotel accommodation, 6 hours of professional coaching, 6 hours of social padel and a hosted group dinner. We take care of the arrangements and host your group throughout the trip.
               </p>
               <p>
                 Off court, enjoy everything Alicante has to offer: beaches, food, nightlife and Mediterranean views.
               </p>
               <p>
-                Tell us your group size and preferred dates, and we&apos;ll come back with the best options to create your perfect padel getaway.
+                Tell us your approximate group size and preferred dates. We’ll discuss the options with you before you commit to anything.
               </p>
             </div>
             <div className="grid sm:grid-cols-3 gap-3">
@@ -118,7 +117,7 @@ export default function TailoredEventRequestSection() {
                   <Users size={16} />
                 </div>
                 <p className="text-[11px] uppercase tracking-widest text-stone-400 font-semibold mb-1">Perfect For</p>
-                <p className="text-sm text-brand-dark font-medium leading-snug">Friends, clubs, birthdays and private groups</p>
+                <p className="text-sm text-brand-dark font-medium leading-snug">Friends, clubs, coaches and private groups</p>
               </div>
             </div>
           </div>
@@ -127,7 +126,7 @@ export default function TailoredEventRequestSection() {
         <div className="bg-brand-light rounded-2xl p-8 md:p-10">
           <div className="max-w-3xl mx-auto">
             <h3 className="font-serif text-2xl font-black uppercase text-center mb-2">Tell Us What You&apos;re Looking For</h3>
-            <p className="text-stone-500 text-sm text-center mb-10">Fill in the details and we&apos;ll send you tailored options.</p>
+            <p className="text-stone-500 text-sm text-center mb-10">No obligation to book. Approximate numbers and flexible dates are welcome.</p>
 
             <AnimatePresence mode="wait">
               {isTailorSubmitted ? (
@@ -135,6 +134,7 @@ export default function TailoredEventRequestSection() {
                   key="tailor-success"
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
+                  role="status"
                   className="py-12 flex flex-col items-center justify-center text-center space-y-4"
                 >
                   <div className="w-16 h-16 bg-emerald-50 text-emerald-500 rounded-full flex items-center justify-center">
@@ -223,16 +223,15 @@ export default function TailoredEventRequestSection() {
                     <input
                       type="text"
                       className="w-full px-4 py-3.5 bg-white border border-stone-200 rounded-xl focus:border-brand-red focus:outline-none transition-colors text-sm"
-                      placeholder="e.g. Late June 2026, flexible on exact dates"
+                      placeholder="e.g. e.g. Late June, flexible on exact dates"
                       value={tailorData.dates}
                       onChange={e => setTailorData({ ...tailorData, dates: e.target.value })}
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-semibold uppercase tracking-widest text-stone-400 mb-2">Tell Us More</label>
+                    <label className="block text-[11px] font-semibold uppercase tracking-widest text-stone-400 mb-2">Tell Us More (optional)</label>
                     <textarea
-                      required
                       className="w-full px-4 py-3.5 bg-white border border-stone-200 rounded-xl focus:border-brand-red focus:outline-none transition-colors resize-none text-sm"
                       rows={4}
                       placeholder="Any specific requirements, player levels, accommodation preferences, etc."
@@ -266,7 +265,7 @@ export default function TailoredEventRequestSection() {
                         className="mt-0.5 w-4 h-4 accent-brand-red rounded"
                       />
                       <span className="text-sm text-stone-600 leading-relaxed">
-                        I confirm I am authorized to submit this request and provide participant/group information.
+                        I confirm I am authorised to submit this request and provide participant/group information.
                       </span>
                     </label>
                   </div>
@@ -276,11 +275,11 @@ export default function TailoredEventRequestSection() {
                     disabled={isTailorSubmitting}
                     className="w-full py-4 bg-brand-red text-white font-semibold uppercase tracking-widest rounded-full hover:bg-brand-dark transition-all duration-300 text-sm disabled:opacity-50"
                   >
-                    {isTailorSubmitting ? 'Sending...' : 'Request a Tailored Proposal'}
+                    {isTailorSubmitting ? 'Sending...' : 'Request My Group Trip Quote'}
                   </button>
 
                   {tailorError && (
-                    <p className="text-sm text-brand-red text-center">{tailorError}</p>
+                    <p role="alert" className="text-sm text-brand-red text-center">{tailorError}</p>
                   )}
                 </motion.form>
               )}
