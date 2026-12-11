@@ -61,7 +61,7 @@ export default function TailoredEventRequestSection() {
   };
 
   return (
-    <section id="tailored-request" className="py-24 md:py-28 px-6 bg-white" aria-label="Request a tailored padel event">
+    <section className="py-24 md:py-28 px-6 bg-white" aria-label="Request a tailored padel event">
       <div className="max-w-6xl mx-auto">
         <div className="grid md:grid-cols-2 gap-14 items-center mb-14">
           <div className="relative">
@@ -123,7 +123,7 @@ export default function TailoredEventRequestSection() {
           </div>
         </div>
 
-        <div className="bg-brand-light rounded-2xl p-8 md:p-10">
+        <div id="tailored-request" className="scroll-mt-32 bg-brand-light rounded-2xl p-8 md:p-10">
           <div className="max-w-3xl mx-auto">
             <h3 className="font-serif text-2xl font-black uppercase text-center mb-2">Tell Us What You&apos;re Looking For</h3>
             <p className="text-stone-500 text-sm text-center mb-10">No obligation to book. Approximate numbers and flexible dates are welcome.</p>
