@@ -391,50 +391,21 @@ export default function HomePage() {
       {/* About Padel Tripper */}
       <section className="py-24 md:py-28 bg-white px-6" aria-label="About Padel Tripper">
         <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-5">
-              <div className="rounded-3xl overflow-hidden border border-stone-200 shadow-sm">
-                <Image
-                  src="/images/ollie.jpg"
-                  alt="Ollie, founder of Padel Tripper, on court in Alicante"
-                  width={900}
-                  height={1200}
-                  quality={48}
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="w-full h-[520px] object-cover object-[center_34%]"
-                />
-              </div>
+          <div className="max-w-3xl mx-auto text-center">
+            <p className="text-brand-red font-semibold uppercase tracking-[0.3em] text-xs mb-4">About Us</p>
+            <h2 className="font-serif text-[30px] md:text-5xl font-black uppercase leading-tight mb-6">
+              Built by padel players, <span className="text-brand-red">for padel players</span>
+            </h2>
+            <div className="space-y-3 text-[15px] md:text-base text-stone-600 leading-relaxed">
+              <p className="font-medium text-brand-dark">I&apos;m Ollie, founder of Padel Tripper and Alicante Social Padel.</p>
+              <p>Having organised over 700 local padel events and built a community of 2,000 players, I wanted to bring that same social experience to players visiting Alicante.</p>
+              <p>Our fully hosted padel holidays combine professional coaching, social matches and the opportunity to meet other players in the Spanish sunshine.</p>
             </div>
-
-            <div className="lg:col-span-7">
-              <p className="text-brand-red font-semibold uppercase tracking-[0.3em] text-xs mb-4">About Us</p>
-              <h2 className="font-serif text-[30px] md:text-5xl font-black uppercase leading-tight mb-6">
-                <span className="block">The Story Behind</span>
-                <span className="block text-brand-red">Padel Tripper</span>
-              </h2>
-              <div className="space-y-3 text-[15px] md:text-base text-stone-600 leading-relaxed">
-                <p className="font-medium text-brand-dark">
-                  I&apos;m Ollie, founder of Padel Tripper and Alicante Social Padel.
-                </p>
-                <p>
-                  Four years ago, I started building a local padel community in Spain. Since then, we&apos;ve hosted 700+ events and built a network of 2000 players where real friendships formed on and off court.
-                </p>
-                <p>
-                  That success sparked something bigger. Padel Tripper was born from the same energy, but on an international level. This isn&apos;t a travel company that added padel. It&apos;s a proven padel community that expanded into unforgettable trips.
-                </p>
-                <p>
-                  We know what players want: great organisation, first-class coaching, social match play, sunshine, tapas, and meeting fellow padel addicts.
-                </p>
-              </div>
-              <div className="mt-7">
-                <Link
-                  href="/events"
-                  className="inline-flex items-center gap-2 rounded-full border border-brand-red px-6 py-3 text-[11px] font-semibold uppercase tracking-widest text-brand-red hover:bg-brand-red hover:text-white transition-colors"
-                >
-                  See Upcoming Trips
-                  <ArrowRight size={14} />
-                </Link>
-              </div>
+            <div className="mt-7">
+              <Link href="/about" className="inline-flex items-center gap-2 rounded-full border border-brand-red px-6 py-3 text-[11px] font-semibold uppercase tracking-widest text-brand-red hover:bg-brand-red hover:text-white transition-colors">
+                Read our story
+                <ArrowRight size={14} />
+              </Link>
             </div>
           </div>
         </div>
