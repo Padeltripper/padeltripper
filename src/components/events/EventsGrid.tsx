@@ -33,16 +33,14 @@ export default function EventsGrid({ events, onSelectEvent }: EventsGridProps) {
               <div className="relative z-[2] flex justify-between items-start gap-3 mb-4 md:mb-5 pt-2">
                 <div
                   className={`px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest rounded-full ${
-                    event.status === 'Filling Fast'
-                      ? 'bg-brand-red/10 text-brand-red'
-                      : event.status === 'Sold Out'
+                    event.status === 'Sold Out'
                         ? 'bg-stone-800 text-white'
                       : event.status === 'Limited Spaces'
                         ? 'bg-amber-50 text-amber-600'
                         : 'bg-stone-100 text-stone-400'
                   }`}
                 >
-                  {event.status}
+                  {event.status === 'Filling Fast' ? 'Available' : event.status}
                 </div>
                 <div className="text-right min-w-0">
                   {event.originalPrice && (
