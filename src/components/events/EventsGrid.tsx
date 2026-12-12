@@ -44,7 +44,7 @@ export default function EventsGrid({ events, onSelectEvent }: EventsGridProps) {
                 >
                   {event.status}
                 </div>
-                <div className="text-right shrink-0">
+                <div className="text-right min-w-0">
                   {event.originalPrice && (
                     <p className="text-xs font-semibold text-stone-400 line-through whitespace-nowrap mb-1">
                       {toDualCurrencyDisplay(event.originalPrice)}
@@ -53,6 +53,9 @@ export default function EventsGrid({ events, onSelectEvent }: EventsGridProps) {
                   <p className="text-lg sm:text-xl lg:text-2xl font-serif font-black text-brand-red leading-none whitespace-nowrap">
                     {toDualCurrencyDisplay(event.price)}
                   </p>
+                  <p className="mt-1 text-xs text-stone-600">Per person, based on two sharing</p>
+                  <p className="mt-2 text-xs font-semibold text-stone-700">Single room supplement</p>
+                  <p className="text-sm font-bold text-brand-red">{toDualCurrencyDisplay('£150')}</p>
                 </div>
               </div>
 
@@ -110,7 +113,7 @@ export default function EventsGrid({ events, onSelectEvent }: EventsGridProps) {
                 </div>
                 <div className="flex items-center gap-3 text-stone-400">
                   <Check size={14} className="shrink-0 text-brand-red/80" />
-                  <span className="text-[13px] sm:text-sm">Come alone or in a group: we cater for all</span>
+                  <span className="text-[13px] sm:text-sm">Solo travellers and groups welcome</span>
                 </div>
               </div>
 
