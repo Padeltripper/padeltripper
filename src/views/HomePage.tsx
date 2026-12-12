@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import dynamic from 'next/dynamic';
+import TrustpilotReviewHighlights from '../components/TrustpilotReviewHighlights';
 import Image from 'next/image';
 import { Calendar, Star, ArrowRight, Trophy, Handshake, Check, Play } from 'lucide-react';
 import { FUTURE_EVENTS, getVisiblePromoNote } from '../data/events';
@@ -11,20 +11,9 @@ import { toDualCurrencyDisplay } from '../lib/pricing';
 const tripVideoId = 'mNUro3nBPoE';
 const tripVideoTitle = 'Inside a Padel Tripper holiday in Alicante';
 
-const TrustpilotReviewHighlights = dynamic(() => import('../components/TrustpilotReviewHighlights'), {
-  ssr: false,
-  loading: () => (
-    <section className="pt-6 md:pt-8 bg-white px-6">
-      <div className="max-w-7xl mx-auto h-40 rounded-2xl border border-stone-200 bg-brand-light animate-pulse" />
-    </section>
-  ),
-});
-
 export default function HomePage() {
   const [loadDesktopVideo, setLoadDesktopVideo] = useState(false);
-  const [showTrustpilot, setShowTrustpilot] = useState(false);
   const [playTripVideo, setPlayTripVideo] = useState(false);
-  const trustpilotTriggerRef = useRef<HTMLDivElement | null>(null);
   const homeUpcomingEvents = FUTURE_EVENTS.slice(0, 3);
 
   useEffect(() => {
@@ -40,27 +29,13 @@ export default function HomePage() {
     setLoadDesktopVideo(true);
   }, []);
 
-  useEffect(() => {
-    if (!trustpilotTriggerRef.current || showTrustpilot) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setShowTrustpilot(true);
-          observer.disconnect();
-        }
-      },
-      { root: null, rootMargin: '240px 0px', threshold: 0.01 },
-    );
-
-    observer.observe(trustpilotTriggerRef.current);
-    return () => observer.disconnect();
+  return () => observer.disconnect();
   }, [showTrustpilot]);
 
   return (
     <main className="flex flex-col">
       {/* Hero Section */}
-      <section className="order-first relative min-h-screen flex items-center overflow-hidden pt-28 pb-12 md:pt-24 md:pb-12" aria-label="Padel holidays Spain hero">
+      <section className="order-first relative min-h-[100svh] md:min-h-screen flex items-center overflow-hidden pt-28 pb-12 md:pt-24 md:pb-12" aria-label="Padel holidays Spain hero">
         <div className="absolute inset-0 z-0">
           <Image
             src="/images/foto-movil-1.jpeg"
@@ -88,7 +63,7 @@ export default function HomePage() {
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 w-full">
-          <div className="max-w-3xl animate-[fadeUp_700ms_ease-out_both]">
+          <div className="max-w-3xl md:animate-[fadeUp_700ms_ease-out_both]">
             <h1 className="font-serif text-4xl md:text-7xl font-black text-white uppercase leading-tight mb-5 md:mb-8">
           Padel holidays <br />
       <span className="text-brand-red">in Alicante</span>
@@ -149,7 +124,7 @@ export default function HomePage() {
                       fill
                       quality={46}
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      className={`object-cover transform-gpu [backface-visibility:hidden] group-hover:scale-105 transition-transform duration-700 ${
+                      className={`object-cover transform-gpu [backface-visibility:hidden] md:group-hover:scale-105 transition-transform duration-700 ${
                         event.imagePosition === 'center'
                           ? 'object-center'
                           : event.imagePosition === 'bottom'
@@ -165,7 +140,7 @@ export default function HomePage() {
                                 : 'object-top'
                       }`}
                     />
-                    <div className="absolute top-4 left-4 px-3 py-1.5 bg-white/90 backdrop-blur-sm text-brand-dark text-[10px] font-bold uppercase tracking-widest rounded-full">
+                    <div className="absolute top-4 left-4 px-3 py-1.5 bg-white/90 md:backdrop-blur-sm text-brand-dark text-[10px] font-bold uppercase tracking-widest rounded-full">
                       {event.status}
                     </div>
                     {idx === 1 && (
@@ -317,7 +292,7 @@ export default function HomePage() {
                     src={`https://i.ytimg.com/vi_webp/${tripVideoId}/maxresdefault.webp`}
                     alt={tripVideoTitle}
                     loading="lazy"
-                    className="h-full w-full object-cover opacity-90 transition duration-700 group-hover:scale-[1.03] group-hover:opacity-100"
+                    className="h-full w-full object-cover opacity-90 transition duration-700 md:group-hover:scale-[1.03] group-hover:opacity-100"
                   />
                   <span className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/10" />
                   <span className="absolute left-5 top-5 rounded-full bg-white/90 px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-brand-dark">
@@ -330,7 +305,7 @@ export default function HomePage() {
                         Alicante Padel Holiday
                       </span>
                     </span>
-                    <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-brand-red text-white shadow-lg shadow-black/20 transition group-hover:scale-105 md:h-16 md:w-16">
+                    <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-brand-red text-white shadow-lg shadow-black/20 transition md:group-hover:scale-105 md:h-16 md:w-16">
                       <Play size={24} fill="currentColor" className="ml-1" />
                     </span>
                   </span>
@@ -363,7 +338,7 @@ export default function HomePage() {
             Padel Tripper is a Protected Trust Services verified partner, giving you added confidence from the moment
             you book to the moment you return home.
           </p>
-          <div className="mt-7 inline-flex items-center gap-3 rounded-xl border border-white/20 bg-white/10 px-4 py-2 backdrop-blur-sm">
+          <div className="mt-7 inline-flex items-center gap-3 rounded-xl border border-white/20 bg-white/10 px-4 py-2 md:backdrop-blur-sm">
             <Image
               src="/images/logos/PTS-Logo.jpg"
               alt="Protected Trust Services"
@@ -405,14 +380,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div ref={trustpilotTriggerRef} className="order-[-1] pt-6 md:pt-8 bg-white">
-        {showTrustpilot ? (
-          <TrustpilotReviewHighlights />
-        ) : (
-          <section className="pt-16 pb-20 md:pt-28 md:pb-32 px-4 sm:px-6 bg-brand-light">
-            <div className="max-w-7xl mx-auto h-40 rounded-2xl border border-stone-200 bg-white animate-pulse" />
-          </section>
-        )}
+      <div className="order-[-1] pt-6 md:pt-8 bg-white">
+        <TrustpilotReviewHighlights />
       </div>
     </main>
   );
