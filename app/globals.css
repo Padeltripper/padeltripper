@@ -50,3 +50,14 @@
     transition-duration: 1ms !important;
   }
 }
+
+/* Keep mobile scrolling stable and avoid scroll-triggered compositing. */
+@media (max-width: 767px) {
+  main [style*="transform:"] { transform: none !important; }
+  main [style*="opacity:"] { opacity: 1 !important; }
+  main *, main *::before, main *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+  main { scroll-behavior: auto; }
+}
