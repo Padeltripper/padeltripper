@@ -75,3 +75,12 @@
     color: var(--color-stone-700);
   }
 }
+
+/* Refine editorial section headings while preserving hero H1s and body copy. */
+main h2.font-serif {
+  font-family: var(--font-montserrat), sans-serif;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
