@@ -120,7 +120,7 @@ export default function AboutPage() {
                 href="/events"
                 className="inline-flex items-center gap-2 rounded-full bg-brand-red px-7 py-3 text-xs font-semibold uppercase tracking-widest text-white hover:bg-brand-dark transition-colors"
               >
-                See Upcoming Trips
+                View Holiday Dates
                 <ArrowRight size={14} />
               </Link>
             </div>
