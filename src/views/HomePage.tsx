@@ -205,27 +205,27 @@ export default function HomePage() {
                         {event.eligibilityNote}
                       </p>
                     )}
-                    <div className="flex items-center gap-3 text-stone-400">
+                    <div className="flex items-center gap-3 text-stone-700">
                       <Calendar size={14} className="text-brand-red/60" />
                       <span className="text-sm">{event.nights} nights / {event.nights + 1} days</span>
                     </div>
-                    <div className="flex items-center gap-3 text-stone-400">
+                    <div className="flex items-center gap-3 text-stone-700">
                       <Star size={14} />
                       <span className="text-sm">{event.hotel} + B&amp;B</span>
                     </div>
-                    <div className="flex items-center gap-3 text-stone-400">
+                    <div className="flex items-center gap-3 text-stone-700">
                       <Check size={14} className="text-brand-red/70" />
                       <span className="text-sm">{event.formatNote || '6h coaching + 6h social play'}</span>
                     </div>
-                    <div className="flex items-center gap-3 text-stone-400">
+                    <div className="flex items-center gap-3 text-stone-700">
                       <Check size={14} className="text-brand-red/70" />
                       <span className="text-sm">Welcome gifts, team night out &amp; photo album</span>
                     </div>
-                    <div className="flex items-center gap-3 text-stone-400">
+                    <div className="flex items-center gap-3 text-stone-700">
                       <Check size={14} className="text-brand-red/70" />
                       <span className="text-sm">Mixed abilities: something for everyone</span>
                     </div>
-                    <div className="flex items-center gap-3 text-stone-400">
+                    <div className="flex items-center gap-3 text-stone-700">
                       <Check size={14} className="text-brand-red/70" />
                       <span className="text-sm">Solo travellers and groups welcome</span>
                     </div>
