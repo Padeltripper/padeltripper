@@ -33,15 +33,15 @@ export default function HomePage() {
     <main className="flex flex-col">
       {/* Hero Section */}
       <section className="order-first relative min-h-[100svh] md:min-h-screen flex items-center overflow-hidden pt-28 pb-12 md:pt-24 md:pb-12" aria-label="Padel holidays Spain hero">
-        <div className="absolute inset-0 z-0">
+        <div className="absolute inset-0 z-0 bg-brand-dark">
           <Image
             src="/images/foto-movil-1.jpeg"
             alt="Group padel holiday in Alicante, Spain — players enjoying coaching on the Costa Blanca"
             fill
             priority
-            quality={44}
-            sizes="(max-width: 768px) 100vw, 0px"
-            className="object-cover brightness-[0.4] md:hidden"
+            unoptimized
+            sizes="100vw"
+            className="object-cover brightness-[0.4]"
           />
           <video
             className={`hidden md:block absolute inset-0 w-full h-full object-cover brightness-[0.4] ${
