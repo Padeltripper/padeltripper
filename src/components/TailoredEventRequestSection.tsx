@@ -275,7 +275,7 @@ export default function TailoredEventRequestSection() {
                     disabled={isTailorSubmitting}
                     className="w-full py-4 bg-brand-red text-white font-semibold uppercase tracking-widest rounded-full hover:bg-brand-dark transition-all duration-300 text-sm disabled:opacity-50"
                   >
-                    {isTailorSubmitting ? 'Sending...' : 'Request My Group Trip Quote'}
+                    {isTailorSubmitting ? 'Sending...' : 'Enquire Now'}
                   </button>
 
                   {tailorError && (
