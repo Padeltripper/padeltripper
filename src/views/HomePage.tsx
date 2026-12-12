@@ -174,7 +174,7 @@ export default function HomePage() {
                         <p className="text-xs font-semibold text-stone-600">Shared room</p>
                         {event.originalPrice && <p className="text-xs text-stone-400 line-through">{toDualCurrencyDisplay(event.originalPrice)}</p>}
                         <p className="mt-1 text-base font-serif font-black text-brand-red">{toDualCurrencyDisplay(event.price)}</p>
-                        <p className="text-xs text-stone-500">Per person</p>
+                        <p className="text-xs text-stone-500">Per person, based on two sharing</p>
                       </div>
                       <div>
                         <p className="text-xs font-semibold text-stone-600">Single room</p>
@@ -227,7 +227,7 @@ export default function HomePage() {
                     </div>
                     <div className="flex items-center gap-3 text-stone-400">
                       <Check size={14} className="text-brand-red/70" />
-                      <span className="text-sm">Come alone or in a group: we cater for all</span>
+                      <span className="text-sm">Solo travellers and groups welcome</span>
                     </div>
                   </div>
                   <Link
