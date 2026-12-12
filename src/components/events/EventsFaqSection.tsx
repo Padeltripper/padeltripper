@@ -54,8 +54,8 @@ export default function EventsFaqSection() {
               Start with the full day-by-day schedule, then check the key FAQs about coaching, flights and hotel details.
             </p>
             <Image
-              src="/images/pitu-losada-coach.jpg"
-              alt="Pitu Losada — 3x World Champion padel coach at Club Atlético Montemar, Alicante"
+              src="/images/group-bela-court.jpg"
+              alt="Padel Tripper guests on court in Alicante"
               width={1200}
               height={900}
               sizes="(max-width: 768px) 100vw, 40vw"
