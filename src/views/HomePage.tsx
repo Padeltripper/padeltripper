@@ -364,32 +364,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Why We're Different */}
-    
-
-      {/* About Padel Tripper */}
-      <section className="py-24 md:py-28 bg-white px-6" aria-label="About Padel Tripper">
-        <div className="max-w-7xl mx-auto">
-          <div className="max-w-3xl mx-auto text-center">
-            <p className="text-brand-red font-semibold uppercase tracking-[0.3em] text-xs mb-4">About Us</p>
-            <h2 className="font-serif text-[30px] md:text-5xl font-black uppercase leading-tight mb-6">
-              Built by padel players, <span className="text-brand-red">for padel players</span>
-            </h2>
-            <div className="space-y-3 text-[15px] md:text-base text-stone-600 leading-relaxed">
-              <p className="font-medium text-brand-dark">I&apos;m Ollie, founder of Padel Tripper and Alicante Social Padel.</p>
-              <p>Having organised over 700 local padel events and built a community of 2,000 players, I wanted to bring that same social experience to players visiting Alicante.</p>
-              <p>Our fully hosted padel holidays combine professional coaching, social matches and the opportunity to meet other players in the Spanish sunshine.</p>
-            </div>
-            <div className="mt-7">
-              <Link href="/about" className="inline-flex items-center gap-2 rounded-full border border-brand-red px-6 py-3 text-[11px] font-semibold uppercase tracking-widest text-brand-red hover:bg-brand-red hover:text-white transition-colors">
-                Read our story
-                <ArrowRight size={14} />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <div className="pt-6 md:pt-8 bg-white">
         <TrustpilotReviewHighlights />
       </div>
