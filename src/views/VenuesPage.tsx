@@ -43,7 +43,7 @@ export default function VenuesPage() {
           <div className="mb-10 max-w-3xl">
             <p className="text-brand-red font-semibold uppercase tracking-[0.3em] text-xs mb-3">Six hours of coaching</p>
             <h2 className="font-serif text-3xl md:text-4xl font-black uppercase text-brand-dark mb-5">Where You&apos;ll <span className="text-brand-red">Train</span></h2>
-            <p className="text-stone-600 leading-relaxed">Being based in Alicante, we know the local padel community and its clubs well. We can arrange coaching at Club Social Padel Pau 5 or Club Montemar, with sessions designed to help you improve your game and enjoy your time on court.</p>
+            <p className="text-stone-600 leading-relaxed">Being based in Alicante, we know the local padel community and its clubs well. We can arrange coaching at Club Social Padel Pau 5 or Club Montemar, with sessions designed to help you improve your game and enjoy your time on court. All our regular coaching and social match venues are within five minutes of Hotel Alicante Golf, so you can spend more time playing and less time travelling.</p>
             <p className="text-stone-600 leading-relaxed mt-4">For private groups, we&apos;re happy to discuss your preferred club or coach and tailor the holiday to suit you, subject to availability. We&apos;ll confirm your coaching arrangements before booking.</p>
           </div>
           <div className="grid md:grid-cols-2 gap-8">
@@ -117,7 +117,7 @@ export default function VenuesPage() {
               After a day on court, relax at our four-star hotel. Breakfast is included, and you&apos;re close to local restaurants, bars and San Juan beach.
             </p>
             <p className="text-stone-600 leading-relaxed mt-4">
-              We chose this hotel as a comfortable base for your holiday, with time to relax between sessions and get to know the rest of the group.
+              We chose this hotel as a comfortable base for your holiday. All our regular padel venues are within five minutes, giving you more time to relax between sessions and get to know the rest of the group.
             </p>
           </motion.div>
 
