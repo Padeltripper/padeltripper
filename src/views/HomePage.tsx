@@ -109,7 +109,7 @@ export default function HomePage() {
               <p className="mt-1 font-serif text-2xl font-black text-white">£745pp / €865pp</p>
               </div>
               <div className="rounded-2xl border border-white/15 bg-black/25 px-4 py-3 backdrop-blur-sm">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/45">Private room</p>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/45">Single room</p>
                 <p className="mt-1 font-serif text-2xl font-black text-white">£895pp / €1,040pp</p>
               </div>
             </div>
@@ -186,17 +186,20 @@ export default function HomePage() {
                   </div>
                 )}
                 <div className="p-7 flex flex-col flex-1">
-                  <div className="flex justify-between items-start gap-3 mb-5">
+                  <div className="mb-5">
                     <span className="font-semibold text-sm text-brand-dark">{event.dateShort}</span>
-                    <div className="text-right shrink-0">
-                      {event.originalPrice && (
-                        <p className="text-xs font-semibold text-stone-400 line-through whitespace-nowrap mb-1">
-                          {toDualCurrencyDisplay(event.originalPrice)}
-                        </p>
-                      )}
-                      <p className="text-xl font-serif font-black text-brand-red leading-none whitespace-nowrap">
-                        From {toDualCurrencyDisplay(event.price)}
-                      </p>
+                    <div className="mt-3 grid grid-cols-2 gap-3">
+                      <div>
+                        <p className="text-xs font-semibold text-stone-600">Shared room</p>
+                        {event.originalPrice && <p className="text-xs text-stone-400 line-through">{toDualCurrencyDisplay(event.originalPrice)}</p>}
+                        <p className="mt-1 text-base font-serif font-black text-brand-red">{toDualCurrencyDisplay(event.price)}</p>
+                        <p className="text-xs text-stone-500">Per person</p>
+                      </div>
+                      <div>
+                        <p className="text-xs font-semibold text-stone-600">Single room</p>
+                        <p className="mt-1 text-base font-serif font-black text-brand-red">{toDualCurrencyDisplay('£' + (Number(event.price.replace(/[^0-9.]/g, '')) + 150)).replace('€1040', '€1,040')}</p>
+                        <p className="text-xs text-stone-500">Per person</p>
+                      </div>
                     </div>
                   </div>
                   <div className="space-y-2 mb-5 flex-1">
