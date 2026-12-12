@@ -61,3 +61,17 @@
   }
   main { scroll-behavior: auto; }
 }
+
+/* Improve text contrast site-wide without changing stone backgrounds or borders. */
+@layer utilities {
+  .text-stone-300, .text-stone-400, .text-stone-500 {
+    color: var(--color-stone-700);
+  }
+  /* Keep muted text legible on dark brand panels. */
+  :is(.bg-brand-dark, .bg-black, .bg-stone-900, .bg-stone-800) :is(.text-stone-300, .text-stone-400, .text-stone-500) {
+    color: var(--color-stone-200);
+  }
+  :is(.bg-brand-dark, .bg-black, .bg-stone-900, .bg-stone-800) :is(.bg-white, .bg-brand-light, .bg-stone-100, .bg-stone-50) :is(.text-stone-300, .text-stone-400, .text-stone-500) {
+    color: var(--color-stone-700);
+  }
+}
