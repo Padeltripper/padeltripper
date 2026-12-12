@@ -157,7 +157,7 @@ function ReviewerAvatar({
 
 export default function TrustpilotReviewHighlights() {
   const [activeIdx, setActiveIdx] = useState(0);
-  const [animatedRating, setAnimatedRating] = useState(0);
+  const [animatedRating, setAnimatedRating] = useState(5);
   const activeReview = reviews[activeIdx];
 
   const orbitNodes = useMemo(() => {
@@ -170,6 +170,7 @@ export default function TrustpilotReviewHighlights() {
   }, []);
 
   useEffect(() => {
+    if (window.matchMedia('(max-width: 767px), (prefers-reduced-motion: reduce)').matches) return;
     const target = 5.0;
     const durationMs = 1000;
     const steps = 30;
@@ -189,6 +190,7 @@ export default function TrustpilotReviewHighlights() {
   }, []);
 
   useEffect(() => {
+    if (window.matchMedia('(max-width: 767px), (prefers-reduced-motion: reduce)').matches) return;
     const rotateTimer = setInterval(() => {
       setActiveIdx(prev => (prev + 1) % reviews.length);
     }, 2500);
@@ -224,7 +226,7 @@ export default function TrustpilotReviewHighlights() {
         </div>
 
         <div className="grid gap-6 lg:grid-cols-[1.16fr_0.84fr] lg:items-center">
-          <div className="rounded-3xl bg-white border border-stone-200 p-5 md:p-6 shadow-sm">
+          <div className="rounded-3xl bg-white border border-stone-200 p-5 md:p-6 shadow-sm min-h-[340px] sm:min-h-[290px] md:min-h-0">
             <AnimatePresence mode="wait">
               <motion.article
                 key={`${activeReview.name}-${activeReview.date}`}
