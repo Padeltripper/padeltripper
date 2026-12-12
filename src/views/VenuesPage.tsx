@@ -219,7 +219,7 @@ export default function VenuesPage() {
               View Holiday Dates
               <ArrowRight size={14} />
             </Link>
-            <Link href="/tailored-events" className="inline-flex items-center justify-center rounded-full border border-brand-red px-6 py-3 text-xs font-semibold uppercase tracking-widest text-brand-red hover:bg-brand-red hover:text-white transition-colors">Organise a Private Group Trip</Link>
+            
           </div>
         </div>
       </section>
