@@ -83,7 +83,7 @@ export default function EventsFaqSection() {
                 </div>
                 <div>
                   <p className="font-semibold text-brand-dark text-sm mb-1">Friday — Departure</p>
-                  <p className="text-stone-400 text-sm leading-relaxed">Final morning coaching session of the trip, followed by farewells. Got an evening flight? The courts don&apos;t close at midday — feel free to keep playing.</p>
+                  <p className="text-stone-400 text-sm leading-relaxed">Final morning coaching session of the trip. If you’re still around on Friday, why not enjoy an extra game before you leave?</p>
                 </div>
                 <p className="text-stone-300 text-xs italic">Afternoon sessions may run 90 minutes subject to court availability.</p>
               </div>
