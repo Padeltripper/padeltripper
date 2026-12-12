@@ -103,17 +103,7 @@ export default function HomePage() {
   <p>✓ Financially protected through PTS</p>
   <p>✓ All padel venues within five minutes of your hotel</p>
 </div>
-            <div className="mb-4 md:mb-9 grid max-w-xl grid-cols-2 gap-3">
-              <div className="rounded-2xl border border-white/15 bg-black/25 px-4 py-3 backdrop-blur-sm">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/45">Shared room</p>
-              <p className="mt-1 font-serif text-2xl font-black text-white">£745pp / €865pp</p>
-              </div>
-              <div className="rounded-2xl border border-white/15 bg-black/25 px-4 py-3 backdrop-blur-sm">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/45">Single room</p>
-                <p className="mt-1 font-serif text-2xl font-black text-white">£895pp / €1,040pp</p>
-              </div>
-            </div>
-            <div className="flex flex-wrap gap-4">
+            <div className="mt-6 flex flex-wrap gap-4">
               <Link
                 href="/events"
                 className="w-full sm:w-auto px-10 py-4 rounded-full border border-white/30 text-white font-semibold uppercase tracking-widest text-sm text-center hover:bg-white hover:text-brand-dark transition-all duration-300"
