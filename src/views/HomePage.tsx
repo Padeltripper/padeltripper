@@ -101,6 +101,7 @@ export default function HomePage() {
     <span className="text-green-400">★★★★★</span> Five-star Trustpilot reviews
   </p>
   <p>✓ Financially protected through PTS</p>
+  <p>✓ All padel venues within five minutes of your hotel</p>
 </div>
             <div className="mb-4 md:mb-9 grid max-w-xl grid-cols-2 gap-3">
               <div className="rounded-2xl border border-white/15 bg-black/25 px-4 py-3 backdrop-blur-sm">
