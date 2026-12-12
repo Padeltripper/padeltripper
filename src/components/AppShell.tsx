@@ -11,10 +11,6 @@ const WhatsAppButton = dynamic(() => import('@/src/components/WhatsAppButton'), 
   ssr: false,
 });
 
-const CookieBanner = dynamic(() => import('@/src/components/CookieBanner'), {
-  ssr: false,
-});
-
 interface AppShellProps {
   children: ReactNode;
 }
@@ -48,7 +44,6 @@ export default function AppShell({ children }: AppShellProps) {
       {showNonCriticalWidgets ? (
         <>
           <WhatsAppButton />
-          <CookieBanner />
         </>
       ) : null}
     </div>
