@@ -157,7 +157,7 @@ export default function HomePage() {
                       }`}
                     />
                     <div className="absolute top-4 left-4 px-3 py-1.5 bg-white/90 md:backdrop-blur-sm text-brand-dark text-[10px] font-bold uppercase tracking-widest rounded-full">
-                      {event.status}
+                      {event.status === 'Filling Fast' ? 'Available' : event.status}
                     </div>
                     {idx === 1 && (
                       <div className="absolute top-4 right-4 px-3 py-1.5 bg-brand-red text-white text-[10px] font-bold uppercase tracking-widest rounded-full">
