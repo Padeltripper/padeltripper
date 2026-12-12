@@ -82,8 +82,8 @@ export default function EventsFaqSection() {
                   <p className="text-stone-400 text-sm leading-relaxed">Morning coaching at one of our hand-picked clubs again, then back to Bela for the afternoon session. Round the day off with a night out in the city — Plaza del Ayuntamiento is the go-to for a few well-earned drinks.</p>
                 </div>
                 <div>
-                  <p className="font-semibold text-brand-dark text-sm mb-1">Friday — Departure</p>
-                  <p className="text-stone-400 text-sm leading-relaxed">Final morning coaching session of the trip. If you’re still around on Friday, why not enjoy an extra game before you leave?</p>
+                  <p className="font-semibold text-brand-dark text-sm mb-1">Friday — Final coaching</p>
+                  <p className="text-stone-400 text-sm leading-relaxed">Morning coaching. Still around? Let’s play an extra game!</p>
                 </div>
                 <p className="text-stone-300 text-xs italic">Afternoon sessions may run 90 minutes subject to court availability.</p>
               </div>
