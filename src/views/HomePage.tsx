@@ -99,7 +99,7 @@ export default function HomePage() {
               ['Tuesday', 'Arrival & welcome', 'Hotel check-in, an informal game and a welcome drink at Bela.'],
               ['Wednesday', 'Coaching & social play', 'Morning coaching, time to relax, then afternoon social matches at Bela.'],
               ['Thursday', 'Padel & group dinner', 'Morning coaching, afternoon social matches and a hosted group dinner in Alicante.'],
-              ['Friday', 'Final coaching & farewells', 'Morning coaching, farewells and optional extra play for guests with later flights.'],
+              ['Friday', 'Final coaching & extra play', 'Morning coaching, with the option of an extra game if you’re still around before you leave.'],
             ].map(([day, title, description]) => (
               <article key={day} className="rounded-2xl border border-stone-200 bg-white p-5">
                 <p className="mb-2 text-xs font-bold uppercase tracking-widest text-brand-red">{day}</p>
