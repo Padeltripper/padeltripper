@@ -82,7 +82,7 @@ export default function Navbar() {
           {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
         </button>
 
-        <div className="hidden lg:flex items-center gap-10 text-[13px] font-semibold uppercase tracking-wider">
+        <div className="hidden lg:flex items-center gap-6 text-[13px] font-semibold uppercase tracking-wider">
           <Link href="/" className={cn(
             "transition-colors duration-300",
             isActive('/')
@@ -94,7 +94,8 @@ export default function Navbar() {
             isActive('/events')
               ? (showTransparent ? "text-white font-bold" : "text-brand-dark font-bold")
               : (showTransparent ? "text-white/80 hover:text-white" : "text-stone-500 hover:text-brand-dark")
-          )}>Events</Link>
+           )}>Dates</Link>
+          <Link href="/events#full-itinerary" className={cn("transition-colors duration-300", showTransparent ? "text-white/80 hover:text-white" : "text-stone-500 hover:text-brand-dark")}>Itinerary</Link>
           <Link href="/about" className={cn(
             "transition-colors duration-300",
             isActive('/about')
@@ -119,17 +120,7 @@ export default function Navbar() {
               ? (showTransparent ? "text-white font-bold" : "text-brand-dark font-bold")
               : (showTransparent ? "text-white/80 hover:text-white" : "text-stone-500 hover:text-brand-dark")
           )}>Tailored</Link>
-          <Link
-            href="/events#booking"
-            className={cn(
-              "px-7 py-2.5 rounded-full font-bold transition-all duration-300",
-              showTransparent
-                ? "border border-white/40 text-white hover:bg-white hover:text-brand-dark"
-                : "bg-brand-red text-white hover:bg-brand-dark"
-            )}
-          >
-            Book Your Trip
-          </Link>
+          
         </div>
       </div>
 
@@ -146,8 +137,9 @@ export default function Navbar() {
               "block rounded-lg px-3 py-2.5 text-sm font-semibold uppercase tracking-wider transition-colors",
               isActive('/events') ? "bg-stone-100 text-brand-dark font-bold" : "text-stone-600 hover:bg-stone-100 hover:text-brand-dark"
             )}>
-              Events
+              Dates
             </Link>
+            <Link href="/events#full-itinerary" onClick={() => setMobileMenuOpen(false)} className="block rounded-lg px-3 py-2.5 text-sm font-semibold uppercase tracking-wider text-stone-600 hover:bg-stone-100">Itinerary</Link>
             <Link href="/about" className={cn(
               "block rounded-lg px-3 py-2.5 text-sm font-semibold uppercase tracking-wider transition-colors",
               isActive('/about') ? "bg-stone-100 text-brand-dark font-bold" : "text-stone-600 hover:bg-stone-100 hover:text-brand-dark"
@@ -172,9 +164,7 @@ export default function Navbar() {
             )}>
               Tailored
             </Link>
-            <Link href="/events#booking" className="mt-2 block rounded-full bg-brand-red px-4 py-3 text-center text-xs font-bold uppercase tracking-widest text-white hover:bg-brand-dark transition-colors">
-              Book Your Trip
-            </Link>
+            
           </div>
         </div>
       )}
