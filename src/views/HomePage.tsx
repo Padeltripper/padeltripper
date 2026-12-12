@@ -114,13 +114,13 @@ export default function HomePage() {
       </section>
 
       {/* Next Upcoming Events */}
-      <section id="events" className="py-24 md:py-28 px-6 bg-white" aria-label="Next upcoming padel holidays">
+      <section id="events" className="py-12 md:py-16 px-6 bg-white" aria-label="Next upcoming padel holidays">
         <div className="max-w-7xl mx-auto">
-          <div className="max-w-2xl mb-20">
-            <p className="text-brand-red font-semibold uppercase tracking-[0.3em] text-xs mb-4">Upcoming Trips</p>
-            <h2 className="font-serif text-4xl md:text-5xl font-black uppercase mb-5">Next Padel Camps</h2>
+          <div className="max-w-2xl mb-8 md:mb-12">
+            <p className="text-brand-red font-semibold uppercase tracking-[0.3em] text-xs mb-4">Holiday Dates</p>
+            <h2 className="font-serif text-4xl md:text-5xl font-black uppercase mb-5">Upcoming Padel Holidays</h2>
             <p className="text-stone-400 leading-relaxed">
-              Our next padel coaching holidays in Alicante are filling up. Every package includes 4&#8209;star hotel
+              Every padel holiday in Alicante includes 4&#8209;star hotel
               with B&amp;B, 6 hours of coaching, 6 hours of social play, welcome gifts, a team night out and a trip
               photo album. Flights not included.
             </p>
