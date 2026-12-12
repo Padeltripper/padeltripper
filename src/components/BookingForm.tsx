@@ -567,6 +567,13 @@ export default function BookingForm({ selectedEventId, priceOverrides }: Booking
     if (typeof window === 'undefined') return;
 
     const urlParams = new URLSearchParams(window.location.search);
+    const code = urlParams.get('ref')?.trim().toUpperCase();
+    if (code && /^[A-Z0-9_-]{3,32}$/.test(code)) {
+      setReferralCode(code);
+      window.sessionStorage.setItem('pt_ref', code);
+    } else if (!code) {
+      setReferralCode(window.sessionStorage.getItem('pt_ref') || '');
+    }
     const fromQuery = {
       utm_source: urlParams.get('utm_source') || '',
       utm_medium: urlParams.get('utm_medium') || '',

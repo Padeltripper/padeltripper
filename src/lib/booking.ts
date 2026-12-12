@@ -184,7 +184,7 @@ function normalizeBookingPayload(raw: BookingPayload): { booking?: NormalizedBoo
       num_participants,
       accommodation_type: normalizeString(raw.accommodation_type),
       dietary_requirements: normalizeString(raw.dietary_requirements),
-      referral_code: normalizeString(raw.referral_code),
+      referral_code: normalizeString(raw.referral_code).toUpperCase(),
       special_requests: normalizeString(raw.special_requests),
       accepted_privacy_terms: raw.accepted_privacy_terms === true,
       confirmed_participant_consent: raw.confirmed_participant_consent === true,
@@ -612,6 +612,7 @@ export async function handleBookingRequest(request: Request, env: BookingEnv): P
           num_participants: booking.num_participants,
           accommodation_type: booking.accommodation_type,
           dietary_requirements: booking.dietary_requirements,
+          referral_code: booking.referral_code || null,
           special_requests: buildFallbackSpecialRequests(booking),
           status: 'SUBMITTED',
         };
