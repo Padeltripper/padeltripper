@@ -81,19 +81,38 @@ export default function HomePage() {
             <div className="mt-6 flex flex-wrap gap-4">
               <Link
                 href="/events"
-                className="w-full sm:w-auto px-10 py-4 rounded-full border border-white/30 text-white font-semibold uppercase tracking-widest text-sm text-center hover:bg-white hover:text-brand-dark transition-all duration-300"
-              >
-                View Dates
-              </Link>
-              <Link
-                href="/events#booking"
                 className="w-full sm:w-auto px-10 py-4 rounded-full bg-brand-red text-white font-semibold uppercase tracking-widest text-sm text-center hover:bg-white hover:text-brand-dark transition-all duration-300"
               >
-                Book Now
+                View Holiday Dates
               </Link>
+              
             </div>
           
           </div>
+        </div>
+      </section>
+
+      <section id="itinerary" className="scroll-mt-24 bg-brand-light px-6 py-14 md:py-20" aria-label="Typical four-day padel holiday itinerary">
+        <div className="mx-auto max-w-7xl">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-brand-red">Your four days in Alicante</p>
+          <h2 className="mb-4 font-serif text-3xl font-black uppercase text-brand-dark md:text-5xl">Your <span className="text-brand-red">Holiday Itinerary</span></h2>
+          <p className="mb-8 max-w-2xl text-stone-600">Six hours of coaching, six hours of social padel and plenty of time to enjoy Alicante. Here is how a typical trip looks.</p>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              ['Tuesday', 'Arrival & welcome', 'Hotel check-in, an informal game and a welcome drink at Bela.'],
+              ['Wednesday', 'Coaching & social play', '10am–12pm coaching, time to relax, then social matches at Bela from 3–5pm.'],
+              ['Thursday', 'Padel & group dinner', 'Morning coaching, afternoon social matches and a hosted group dinner in Alicante.'],
+              ['Friday', 'Final coaching & farewells', '10am–12pm coaching, farewells and optional extra play for guests with later flights.'],
+            ].map(([day, title, description]) => (
+              <article key={day} className="rounded-2xl border border-stone-200 bg-white p-5">
+                <p className="mb-2 text-xs font-bold uppercase tracking-widest text-brand-red">{day}</p>
+                <h3 className="mb-2 font-serif text-lg font-black text-brand-dark">{title}</h3>
+                <p className="text-sm leading-relaxed text-stone-600">{description}</p>
+              </article>
+            ))}
+          </div>
+          <p className="mt-4 text-xs text-stone-500">Typical schedule; session times may vary subject to court availability.</p>
+          <Link href="/events#full-itinerary" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-red underline underline-offset-4">Explore the full itinerary &amp; FAQs <ArrowRight size={14} /></Link>
         </div>
       </section>
 
@@ -242,7 +261,7 @@ export default function HomePage() {
       </section>
 
       {/* Trip Video */}
-      <section className="order-first bg-brand-light px-6 py-12 md:py-20" aria-label="Watch the Padel Tripper experience">
+      <section className="bg-brand-light px-6 py-12 md:py-20" aria-label="Watch the Padel Tripper experience">
         <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-14">
           <div>
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-brand-red">The Trip Experience</p>
@@ -253,13 +272,7 @@ export default function HomePage() {
               A quick look at the coaching, matches, hotel, socials and Alicante atmosphere that make the week feel so easy from day one.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link
-                href="/events"
-                className="inline-flex items-center gap-2 rounded-full bg-brand-red px-6 py-3 text-[11px] font-semibold uppercase tracking-widest text-white transition-colors hover:bg-brand-dark"
-              >
-                View Upcoming Trips
-                <ArrowRight size={14} />
-              </Link>
+              
               <a
                 href={`https://www.youtube.com/watch?v=${tripVideoId}`}
                 target="_blank"
@@ -380,7 +393,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div className="order-[-1] pt-6 md:pt-8 bg-white">
+      <div className="pt-6 md:pt-8 bg-white">
         <TrustpilotReviewHighlights />
       </div>
     </main>
