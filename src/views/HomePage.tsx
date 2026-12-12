@@ -29,9 +29,6 @@ export default function HomePage() {
     setLoadDesktopVideo(true);
   }, []);
 
-  return () => observer.disconnect();
-  }, [showTrustpilot]);
-
   return (
     <main className="flex flex-col">
       {/* Hero Section */}
