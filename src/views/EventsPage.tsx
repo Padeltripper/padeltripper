@@ -3,17 +3,13 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import dynamic from 'next/dynamic';
+import EventsFaqSection from '../components/events/EventsFaqSection';
 import { ArrowRight, Mail, Phone } from 'lucide-react';
 import BookingForm from '../components/BookingForm';
 import { FUTURE_EVENTS } from '../data/events';
 import EventsHero from '../components/events/EventsHero';
 import EventsGrid from '../components/events/EventsGrid';
 
-const EventsFaqSection = dynamic(() => import('../components/events/EventsFaqSection'), {
-  ssr: false,
-  loading: () => <section className="py-20 bg-brand-light px-6" />,
-});
 
 const bookingGallery = [
   {
@@ -60,6 +56,8 @@ if (eventId) setSelectedEventId(Number(eventId));
       setTimeout(() => {
         document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' });
       }, 100);
+    } else if (window.location.hash === '#full-itinerary') {
+      document.getElementById('full-itinerary')?.scrollIntoView();
     } else {
       window.scrollTo(0, 0);
     }
@@ -80,6 +78,8 @@ if (eventId) setSelectedEventId(Number(eventId));
     <main>
       <EventsHero />
       <EventsGrid events={FUTURE_EVENTS} onSelectEvent={setSelectedEventId} />
+
+      <EventsFaqSection />
 
       {/* Booking Form */}
       <section id="booking" className="py-16 md:py-24 bg-brand-dark px-4 sm:px-6" aria-label="Book your padel holiday in Alicante">
@@ -178,7 +178,6 @@ if (eventId) setSelectedEventId(Number(eventId));
         </div>
       </section>
 
-      <EventsFaqSection />
 
       <section className="py-16 md:py-20 px-6 bg-white border-t border-stone-200/70">
         <div className="max-w-4xl mx-auto rounded-3xl border border-stone-200 bg-brand-light p-8 md:p-10 text-center">
