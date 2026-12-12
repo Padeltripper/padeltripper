@@ -1,3 +1,4 @@
+import { isAdmin } from '@/src/lib/access';
 import { createClient } from '@supabase/supabase-js';
 
 export const runtime = 'edge';
@@ -47,7 +48,7 @@ export async function POST(request: Request) {
       password,
     });
 
-    if (error || !data.session?.access_token) {
+    if (error || !data.session?.access_token || !isAdmin(data.user?.id)) {
       return Response.json({ ok: false, error: 'Invalid credentials.' }, { status: 401 });
     }
 

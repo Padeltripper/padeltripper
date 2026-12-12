@@ -1,3 +1,5 @@
+import { NextRequest } from 'next/server';
+import { identity } from '@/src/lib/access';
 import { createClient } from '@supabase/supabase-js';
 
 export const runtime = 'edge';
@@ -42,10 +44,11 @@ function parseMode(value: unknown): Mode | null {
   return null;
 }
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
+  if (!(await identity(request))) return Response.json({ ok: false }, { status: 403 });
   try {
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
     if (!supabaseUrl || !supabaseKey) {
       return Response.json({ ok: false, error: 'Missing Supabase configuration.' }, { status: 500 });
