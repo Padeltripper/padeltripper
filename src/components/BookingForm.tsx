@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { ChevronDown } from 'lucide-react';
 import { ALL_EVENTS, FUTURE_EVENTS } from '../data/events';
 import { toDualCurrencyDisplay } from '../lib/pricing';
+import { getBookingAttribution, trackBookingResult } from '../lib/measurement';
 
 interface BookingFormProps {
   selectedEventId?: number | null;
@@ -524,21 +525,7 @@ export default function BookingForm({ selectedEventId, priceOverrides }: Booking
   const [otherInfo, setOtherInfo] = useState('');
   const [acceptedLegal, setAcceptedLegal] = useState(false);
   const [confirmedEligibility, setConfirmedEligibility] = useState(false);
-  const [attribution, setAttribution] = useState<{
-    utm_source: string;
-    utm_medium: string;
-    utm_campaign: string;
-    utm_content: string;
-    utm_term: string;
-    gclid: string;
-  }>({
-    utm_source: '',
-    utm_medium: '',
-    utm_campaign: '',
-    utm_content: '',
-    utm_term: '',
-    gclid: '',
-  });
+  const submissionInFlight = useRef(false);
 
   useEffect(() => {
     if (selectedEventId) {
@@ -562,44 +549,6 @@ export default function BookingForm({ selectedEventId, priceOverrides }: Booking
     window.addEventListener('pointerdown', handlePointerDown);
     return () => window.removeEventListener('pointerdown', handlePointerDown);
   }, [isCountryCodeOpen]);
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-
-    const urlParams = new URLSearchParams(window.location.search);
-    const fromQuery = {
-      utm_source: urlParams.get('utm_source') || '',
-      utm_medium: urlParams.get('utm_medium') || '',
-      utm_campaign: urlParams.get('utm_campaign') || '',
-      utm_content: urlParams.get('utm_content') || '',
-      utm_term: urlParams.get('utm_term') || '',
-      gclid: urlParams.get('gclid') || '',
-    };
-
-    const hasQueryAttribution = Object.values(fromQuery).some(Boolean);
-    if (hasQueryAttribution) {
-      setAttribution(fromQuery);
-      window.sessionStorage.setItem('pt_attribution', JSON.stringify(fromQuery));
-      return;
-    }
-
-    const stored = window.sessionStorage.getItem('pt_attribution');
-    if (stored) {
-      try {
-        const parsed = JSON.parse(stored) as Record<string, string>;
-        setAttribution({
-          utm_source: parsed.utm_source || '',
-          utm_medium: parsed.utm_medium || '',
-          utm_campaign: parsed.utm_campaign || '',
-          utm_content: parsed.utm_content || '',
-          utm_term: parsed.utm_term || '',
-          gclid: parsed.gclid || '',
-        });
-      } catch {
-        // no-op
-      }
-    }
-  }, []);
 
   const selectedEvent = ALL_EVENTS.find(event => String(event.id) === eventId);
   const selectableEvents = FUTURE_EVENTS.filter(event => event.status !== 'Sold Out');
@@ -645,6 +594,8 @@ export default function BookingForm({ selectedEventId, priceOverrides }: Booking
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
+    if (submissionInFlight.current) return;
+    submissionInFlight.current = true;
     setStatus('loading');
     setErrorMsg('');
 
@@ -672,7 +623,7 @@ export default function BookingForm({ selectedEventId, priceOverrides }: Booking
         special_requests: `Room requirements: ${roomRequirements}\n${otherInfo.trim()}`,
         accepted_privacy_terms: acceptedLegal,
         eligibility_confirmed: requiresEligibilityConfirmation ? confirmedEligibility : undefined,
-        ...attribution,
+        ...getBookingAttribution(),
       };
 
       const response = await fetch('/api/booking', {
@@ -686,6 +637,9 @@ export default function BookingForm({ selectedEventId, priceOverrides }: Booking
         throw new Error(data.error || 'Submission failed.');
       }
 
+      // Measure only an API-confirmed enquiry, including the email-backup success path.
+      trackBookingResult(response.ok, data, crypto.randomUUID());
+
       const eventLabel = selectedEvent ? selectedEvent.date : '';
       const query = new URLSearchParams();
       if (eventLabel) query.set('event', eventLabel);
@@ -698,6 +652,8 @@ export default function BookingForm({ selectedEventId, priceOverrides }: Booking
     } catch (error) {
       setStatus('error');
       setErrorMsg(error instanceof Error ? error.message : 'Something went wrong. Please try again.');
+    } finally {
+      submissionInFlight.current = false;
     }
   };
 
