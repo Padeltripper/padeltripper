@@ -89,15 +89,11 @@ export async function GET(request: NextRequest) {
               .toISOString()
               .slice(0, 10)
             : null);
-        const eventEndDate = endDate ? new Date(`${endDate}T00:00:00`) : null;
-        const isCompleted = Boolean(eventEndDate && !Number.isNaN(eventEndDate.getTime()) && eventEndDate.getTime() < today.getTime());
-        const normalizedStatus = isCompleted ? 'COMPLETED' : (typeof eventRow.status === 'string' ? eventRow.status : 'AVAILABLE');
-
         return {
           ...eventRow,
           start_date: startDate,
           end_date: endDate,
-          status: normalizedStatus,
+          status: eventRow.status ?? 'AVAILABLE',
         };
       })
       .sort((a, b) => {
@@ -140,7 +136,7 @@ export async function GET(request: NextRequest) {
         tailored_requests,
       },
       warnings: optionalErrors,
-    });
+    }, { headers: { 'Cache-Control': 'private, no-store' } });
   } catch (error) {
     return Response.json(
       {

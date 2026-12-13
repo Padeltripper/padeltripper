@@ -49,6 +49,7 @@ begin
   if tg_op='UPDATE' and new.referral_code is distinct from old.referral_code then
     new.locked_rate := null;
     new.locked_kind := null;
+    new.commission_base := null;
   end if;
   if upper(new.status) in ('CONFIRMED','PAID') and new.locked_rate is null then
     select rate,kind into new.locked_rate,new.locked_kind

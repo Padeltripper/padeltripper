@@ -1,18 +1,12 @@
-# Partner portal review
+# Partner portal
 
-No automatic rollout. The SQL is a one-time migration for review. Do not execute it against production without approval.
+Use [the current staging guide](iphone-staging.md) for the existing pilot. The incremental commission-v2 migration has been applied to padel-relay-staging. Do not rerun it. Never apply the old bootstrap to an existing project.
 
-## Staging checklist
+For a separate empty disposable project only, Node 24 can generate the complete schema with `node scripts/staging.mjs > setup.sql`. This includes the dashboard, original migration and commission upgrade. Compare docs/staging-checks.sql results with the actual schema before any rollout. Review RLS, views, callable routines, grants and sequences. The staging fixture does not establish production compatibility.
 
-1. Compare a disposable copy of the actual Supabase schema with dashboard-v1.sql and partner-portal.sql. Check column types, grants (including column grants), RLS policies, exposed views, security-definer functions, storage and custom roles for other paths to customer data. The repository has no full schema or live permissions dump. Verify public event reads and server-side form submissions after revocation. Test with real anon, authenticated and service roles on staging.
-2. Set server-only PT_ADMIN_USER_IDS to a comma-separated list of verified Supabase Auth UUIDs for PT staff. Missing configuration denies all dashboard access. Configure SUPABASE_SERVICE_ROLE_KEY server-side and the existing NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY. Use HTTPS with the external origin preserved. Disable open signup if unused, configure Auth rate limits and restrict login traffic at the edge.
-3. After staging review, apply partner-portal.sql to the disposable database. Review historical codes and mark test enquiries before linking any login. The migration normalizes existing codes. It does not infer a rate or convert free-text notes into referrals.
-4. Sign in as staff at /dashboard/partners. Set Padel Relay's agreed rate, review historical bookings and save any pending confirmed rows to lock their terms. Enter the actual commissionable GBP value per booking for percentages. Invite a dedicated, verified Supabase Auth user through Supabase, complete password setup and link their UUID. Each partner has one distinct login. Clear the UUID to revoke reporting access. Never share staff accounts.
-5. Check /portal and /events?ref=PADELRELAY#booking. Confirm the correct public hostname before sharing links. Test cancellation, payment, cross-account isolation and role revocation. Verify the Cloudflare adapter in staging before release. Its peer range predates the Next security patch and is overridden. The development toolchain still has npm advisories.
+## Pages dependency risk
 
-## Accounting
-
-The dashboard treats PAID and CONFIRMED as confirmed. Current status controls eligibility. Cancellation or a test flag removes a row from counts and commission. Mark test enquiries explicitly using the checkbox. Status text containing TEST is also excluded. Fixed commission is per booking. A positive rate locks when first confirmed or subsequently saved if pending. Percentage earnings round to pennies per booking. Zero rate means pending. Missing bases are pending. Transaction references must be unique. Payment history shows recording dates. Negative balances are overpayments. PTS and commission transfers remain manual. The admin list uses Supabase's configured row limit, while totals cover all matching rows.
+The local Pages adapter 1.13.16 packaged Next 15.5.29 successfully. It is deprecated and its Next peer range requires the existing override. The lockfile audit on 2026-12-13 reported zero production findings and 28 full-tree findings (1 critical, 10 high, 15 moderate, 2 low). The critical tar 6.2.1 finding GHSA-23hp-3jrh-7fpw concerns archive parsing through Vercel and @vercel/fun. The adapter also depends on cookie 0.5.0 (invalid cookie attributes) and esbuild 0.15.18 (development server exposure). Use isolated trusted builds, no untrusted archives or public development servers, and no production credentials in PR builds. Recheck npm audit and test any dependency overrides against Pages packaging and staging. These findings do not establish an exploitable production route or prove that leaving Pages is required. The unsupported adapter remains a maintenance risk.
 
 ## Local checks
 
@@ -22,8 +16,12 @@ Use a clean checkout and local test settings only. The mock server is a fixture 
 npm ci
 npm run lint
 npm audit --omit=dev
-npm install --no-save --package-lock=false @electric-sql/pglite@0.6.3 playwright-core@1.66.0
+node tests/booking.mjs
+node tests/check-preview.mjs
+npm install --prefix tests --no-save --package-lock=false @electric-sql/pglite@0.6.3 playwright-core@1.66.0
 node tests/partner-portal.mjs
+node tests/staging.mjs
+export RESEND_API_KEY=PT_STAGING_NO_MAIL
 export NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:4141 NEXT_PUBLIC_SUPABASE_ANON_KEY=mock
 export PT_ADMIN_USER_IDS=admin SUPABASE_SERVICE_ROLE_KEY=server
 npm run build

@@ -15,8 +15,8 @@ export async function GET(req: NextRequest) {
   const partner = partners.data.find((p) => p.code === code);
   if (!partner) return reply({ partners: partners.data });
   const bookings = await db
-    .from('quotations')
-    .select('id,status,is_test,commission_base,locked_kind,locked_rate')
+    .from('pt_booking_fees')
+    .select('id,status,is_test,commission_base,locked_kind,locked_rate,end_date,holiday_status,completed,fee')
     .eq('referral_code', code)
     .order('id', { ascending: false });
   const summary = partner.user_id
@@ -52,8 +52,9 @@ export async function POST(req: NextRequest) {
         typeof b.user_id === 'string' ? b.user_id.trim().toLowerCase() : null;
       if (
         user_id === null ||
+        (user_id !== '' && !/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(user_id)) ||
         isAdmin(user_id) ||
-        !decimal(b.rate) ||
+        !decimal(b.rate) || (b.kind === 'percent' && Number(b.rate) > 100) ||
         !['fixed', 'percent'].includes(b.kind)
       )
         return reply(null, 400);
@@ -66,7 +67,7 @@ export async function POST(req: NextRequest) {
       break;
     }
     case 'payment':
-      if (!decimal(b.amount) || typeof b.reference !== 'string')
+      if (!decimal(b.amount) || Number(b.amount) <= 0 || typeof b.reference !== 'string' || !b.reference.trim())
         return reply(null, 400);
       result = await db
         .from('pt_commission_payments')
@@ -80,13 +81,12 @@ export async function POST(req: NextRequest) {
     case 'booking':
       if (
         !Number.isSafeInteger(b.id) ||
-        typeof b.test !== 'boolean' ||
-        (b.base !== '' && !decimal(b.base))
+        typeof b.test !== 'boolean' || 'base' in b
       )
         return reply(null, 400);
       result = await db
         .from('quotations')
-        .update({ is_test: b.test, commission_base: b.base || null })
+        .update({ is_test: b.test })
         .eq('id', b.id)
         .eq('referral_code', code)
         .select('id')

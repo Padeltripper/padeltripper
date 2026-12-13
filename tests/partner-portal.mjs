@@ -14,9 +14,11 @@ create table auth.users(id uuid primary key);
 insert into auth.users values ('${a}'),('${b}');
 create table events(id int);
 create table quotations(id int primary key,status text,email text default 'private@example.org');
+grant select(email) on quotations to authenticated,anon;
 grant all on quotations to authenticated,anon;
 `);
 await db.exec(readFileSync('docs/partner-portal.sql', 'utf8'));
+await db.exec(readFileSync('docs/staging-checks.sql', 'utf8'));
 await db.exec(`
 set role service_role;
 update pt_partners set user_id='${a}',rate=12.5;
@@ -51,9 +53,14 @@ await assert.rejects(
   ),
   /duplicate key/,
 );
+await assert.rejects(db.exec(`update pt_partners set user_id='${a}' where code='OTHER'`), /duplicate key/);
+await db.exec("update pt_partners set user_id=null where code='PADELRELAY'");
+assert.equal(await report(a), null);
+assert.equal((await report(b)).earned, 60);
 for (const role of ['anon', 'authenticated']) {
   await db.exec('reset role; set role ' + role);
   for (const query of [
+    'select email from quotations',
     'select * from quotations',
     'select * from pt_partners',
     'delete from pt_commission_payments',

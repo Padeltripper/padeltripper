@@ -1,3 +1,4 @@
+import { mailKey } from './staging';
 import { createClient } from '@supabase/supabase-js';
 import { ALL_EVENTS } from '../data/events';
 
@@ -80,7 +81,7 @@ type PaymentEmailFlow = 'deposit' | 'full_payment';
 const opsEmail = 'hello@padeltripper.com';
 
 export const corsHeaders: Record<string, string> = {
-  'Access-Control-Allow-Origin': '*',
+  'Cache-Control': 'no-store',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
   'Access-Control-Allow-Headers': 'Content-Type',
 };
@@ -97,7 +98,7 @@ function normalizeString(value: unknown): string {
 }
 
 function isValidEmail(value: string): boolean {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i.test(value);
+  return value.length <= 254 && !/[<>,;\s\x00-\x1f]/.test(value) && /^[^@]+@[^@]+\.[^@.]{2,}$/.test(value);
 }
 
 function normalizePhone(value: string): string {
@@ -135,10 +136,15 @@ function normalizeBookingPayload(raw: BookingPayload): { booking?: NormalizedBoo
   const full_name = normalizeString(raw.full_name);
   const email = normalizeString(raw.email);
   const phone = normalizePhone(normalizeString(raw.phone));
+  if (raw.accepted_privacy_terms !== true) return { error: 'Please accept the privacy terms.' };
+  if (Array.isArray(raw.participants) && (raw.participants.length > 16 ||
+      raw.participants.some(person => !person || typeof person !== 'object'))) {
+    return { error: 'Invalid participants.' };
+  }
   const participants = Array.isArray(raw.participants) ? normalizeParticipants(raw.participants) : [];
   const num_participants = Number(raw.num_participants);
 
-  if (!Number.isFinite(event_id) || event_id <= 0) {
+  if (!Number.isSafeInteger(event_id) || !ALL_EVENTS.some(event => event.id === event_id)) {
     return { error: 'event_id is required.' };
   }
   if (!full_name) {
@@ -156,7 +162,7 @@ function normalizeBookingPayload(raw: BookingPayload): { booking?: NormalizedBoo
   if (!isValidInternationalPhone(phone)) {
     return { error: 'Please enter a valid phone number with country code.' };
   }
-  if (!Number.isFinite(num_participants) || num_participants <= 0) {
+  if (!Number.isSafeInteger(num_participants) || num_participants <= 0 || num_participants > 16 || participants.length > num_participants) {
     return { error: 'num_participants is required.' };
   }
 
@@ -344,7 +350,8 @@ function buildFallbackSpecialRequests(booking: NormalizedBooking): string {
 }
 
 function csvEscape(value: string | number | boolean | undefined): string {
-  const stringValue = String(value ?? '');
+  const text = String(value ?? '');
+  const stringValue = /^\s*[=+@-]/.test(text) ? "'" + text : text;
   return `"${stringValue.replaceAll('"', '""')}"`;
 }
 
@@ -432,6 +439,8 @@ async function sendResendEmail(
     reply_to?: string;
   },
 ): Promise<void> {
+  // Non-secret staging placeholder. Never contact the provider in this mode.
+  if (resendApiKey === 'PT_STAGING_NO_MAIL') return;
   const response = await fetch(resendApiUrl, {
     method: 'POST',
     headers: {
@@ -441,6 +450,7 @@ async function sendResendEmail(
     body: JSON.stringify({
       from: fromEmail,
       ...payload,
+      subject: payload.subject.replace(/[\r\n]+/g, ' ').slice(0, 240),
     }),
   });
 
@@ -457,6 +467,7 @@ async function sendBookingBackupEmail(
   reason: string,
 ): Promise<void> {
   const eventLabel = booking.event_name || `Event #${booking.event_id}`;
+  if (resendApiKey === 'PT_STAGING_NO_MAIL') throw new Error('Staging storage failed. Backup mail disabled.');
   const backupCsv = buildBookingBackupCsv(booking, reason);
 
   await sendResendEmail(resendApiKey, fromEmail, {
@@ -488,16 +499,18 @@ async function handleLegacyEnquiry(rawBody: BookingPayload, env: BookingEnv): Pr
     typeof rawBody.message === 'string' ||
     typeof rawBody.event === 'string';
 
-  if (!hasLegacyFields) {
+  if (!hasLegacyFields || rawBody.event_id !== undefined) {
     return null;
   }
 
+  if (env.RESEND_API_KEY === 'PT_STAGING_NO_MAIL')
+    return jsonResponse({ ok: false, error: 'Email-only enquiry disabled in staging.' }, 503);
   const name = normalizeString(rawBody.full_name || rawBody.name);
   const email = normalizeString(rawBody.email);
   const event = normalizeString(rawBody.event_name || rawBody.event || 'Enquiry');
   const message = normalizeString(rawBody.message);
 
-  if (!name || !email) {
+  if (!name || !isValidEmail(email)) {
     return jsonResponse({ ok: false, error: 'Missing required fields.' }, 400);
   }
 
@@ -518,9 +531,31 @@ async function handleLegacyEnquiry(rawBody: BookingPayload, env: BookingEnv): Pr
 
 export async function handleBookingRequest(request: Request, env: BookingEnv): Promise<Response> {
   try {
+    env = { ...env, RESEND_API_KEY: mailKey(env.NEXT_PUBLIC_SUPABASE_URL, env.RESEND_API_KEY) };
     let rawBody: BookingPayload;
     try {
-      rawBody = (await request.json()) as BookingPayload;
+      const origin = request.headers.get('origin');
+      if (origin && origin !== new URL(request.url).origin) return jsonResponse({ ok: false }, 403);
+      if (request.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'application/json')
+        return jsonResponse({ ok: false }, 415);
+      const reader = request.body?.getReader();
+      if (!reader) return jsonResponse({ ok: false }, 400);
+      const decoder = new TextDecoder();
+      let size = 0;
+      let text = '';
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        size += value.byteLength;
+        if (size > 65536) {
+          void reader.cancel();
+          return jsonResponse({ ok: false, error: 'Submission too large.' }, 413);
+        }
+        text += decoder.decode(value, { stream: true });
+      }
+      rawBody = JSON.parse(text + decoder.decode());
+      if (!rawBody || typeof rawBody !== 'object' || Array.isArray(rawBody))
+        return jsonResponse({ ok: false }, 400);
     } catch {
       return jsonResponse({ ok: false, error: 'Invalid JSON body.' }, 400);
     }

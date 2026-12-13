@@ -1,6 +1,6 @@
 'use client';
 import { useState, useEffect, FormEvent } from 'react';
-import { PartnerReport, Report } from '@/src/components/PartnerReport';
+import { PartnerReport, Report, money } from '@/src/components/PartnerReport';
 type Partner = Pick<Report, 'name' | 'code' | 'kind' | 'rate'> & {
   user_id: string | null;
 };
@@ -8,6 +8,10 @@ type Booking = {
   id: number;
   status: string;
   is_test: boolean;
+  end_date: string | null;
+  holiday_status: string | null;
+  completed: boolean;
+  fee: number | null;
   commission_base: number | null;
   locked_kind: string | null;
   locked_rate: number | null;
@@ -32,7 +36,7 @@ export default function Partners() {
         });
         if (!res.ok) {
           notify(
-            'Save failed. Check access, values and duplicate codes or payment references.',
+            'Save failed. Check access, outstanding balance, terms and duplicate references.',
           );
           return;
         }
@@ -45,6 +49,7 @@ export default function Partners() {
       set(await res.json());
       select(next);
     } catch {
+      set({ partners: [] });
       notify('Unable to refresh. Reload and verify records before retrying.');
     } finally {
       wait(false);
@@ -136,7 +141,7 @@ export default function Partners() {
                 <label>
                   Rate
                   <input
-                    type="number"
+                    type="number" inputMode="decimal"
                     step=".01"
                     min="0"
                     required
@@ -152,11 +157,13 @@ export default function Partners() {
               </form>
               {view.summary && <PartnerReport data={view.summary} />}
               <form className={card} onSubmit={(e) => submit(e, 'payment')}>
+                <p className="w-full">Record a completed manual transfer only. This form does not send money.</p>
                 <label>
                   Paid GBP
                   <input
                     name="amount"
-                    type="number"
+                    max={Math.max(0, view.summary?.balance ?? 0)}
+                    type="number" inputMode="decimal"
                     step=".01"
                     min=".01"
                     required
@@ -166,7 +173,7 @@ export default function Partners() {
                   Unique transaction reference
                   <input name="reference" maxLength={80} required />
                 </label>
-                <button>Record payment</button>
+                <button disabled={!view.summary || view.summary.balance <= 0} className="disabled:opacity-50">Record payment</button>
                 <p>Manual record only. No funds will be sent.</p>
               </form>
               <h2 className="font-serif font-bold text-xl">
@@ -187,16 +194,16 @@ export default function Partners() {
                         (b.locked_kind === 'fixed' ? ' GBP' : '%')
                       : 'Rate pending'}
                   </span>
-                  <label>
-                    Commissionable GBP
-                    <input
-                      name="base"
-                      type="number"
-                      step=".01"
-                      min="0"
-                      defaultValue={b.commission_base ?? ''}
-                    />
-                  </label>
+                  <p className="w-full">
+                    Base excluding supplements {b.commission_base == null ? 'pending' : money(b.commission_base)}
+                    {' · '}Holiday ends {b.end_date || 'unknown'} · {b.holiday_status || 'unknown'}
+                  </p>
+                  <p>
+                    {b.is_test || !['CONFIRMED','PAID'].includes(b.status?.toUpperCase()) || b.holiday_status?.toUpperCase().includes('CANCEL')
+                      ? 'Excluded from earnings'
+                      : b.fee == null ? 'Commission pending review'
+                      : money(b.fee) + (b.completed ? ' earned' : ' awaiting completion')}
+                  </p>
                   <label>
                     Test enquiry
                     <input

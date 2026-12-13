@@ -567,12 +567,19 @@ export default function BookingForm({ selectedEventId, priceOverrides }: Booking
     if (typeof window === 'undefined') return;
 
     const urlParams = new URLSearchParams(window.location.search);
+    // Private browsing may disable storage. Keep query attribution usable.
+    function read(key: string) {
+      try { return window.sessionStorage.getItem(key); } catch { return null; }
+    }
+    function save(key: string, value: string) {
+      try { window.sessionStorage.setItem(key, value); } catch { /* current form only */ }
+    }
     const code = urlParams.get('ref')?.trim().toUpperCase();
     if (code && /^[A-Z0-9_-]{3,32}$/.test(code)) {
       setReferralCode(code);
-      window.sessionStorage.setItem('pt_ref', code);
+      save('pt_ref', code);
     } else if (!code) {
-      setReferralCode(window.sessionStorage.getItem('pt_ref') || '');
+      setReferralCode(read('pt_ref') || '');
     }
     const fromQuery = {
       utm_source: urlParams.get('utm_source') || '',
@@ -586,11 +593,11 @@ export default function BookingForm({ selectedEventId, priceOverrides }: Booking
     const hasQueryAttribution = Object.values(fromQuery).some(Boolean);
     if (hasQueryAttribution) {
       setAttribution(fromQuery);
-      window.sessionStorage.setItem('pt_attribution', JSON.stringify(fromQuery));
+      save('pt_attribution', JSON.stringify(fromQuery));
       return;
     }
 
-    const stored = window.sessionStorage.getItem('pt_attribution');
+    const stored = read('pt_attribution');
     if (stored) {
       try {
         const parsed = JSON.parse(stored) as Record<string, string>;

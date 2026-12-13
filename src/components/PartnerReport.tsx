@@ -6,6 +6,7 @@ export type Report = {
   referrals: number;
   confirmed: number;
   pending: number;
+  upcoming: number;
   earned: number;
   paid: number;
   balance: number;
@@ -20,7 +21,7 @@ export function PartnerReport({ data: d }: { data: Report }) {
         {Object.entries({
           Referrals: d.referrals,
           Confirmed: d.confirmed,
-          'Commission earned': money(d.earned),
+          'Completed holidays': money(d.earned),
           'Payments received': money(d.paid),
           [d.balance < 0 ? 'Overpaid' : 'Outstanding']: money(
             Math.abs(d.balance),
@@ -32,6 +33,10 @@ export function PartnerReport({ data: d }: { data: Report }) {
           </div>
         ))}
       </div>
+      <p className="rounded-xl bg-white p-4">
+        Awaiting holiday completion <strong>{money(d.upcoming)}</strong>. This excludes supplements.
+        Commission becomes payable after the end date once staff mark the holiday completed.
+      </p>
       {d.pending > 0 && (
         <p>
           {d.pending} confirmed booking(s) awaiting commission review. These

@@ -1,3 +1,4 @@
+import { localJson } from '@/src/lib/portal';
 import { NextRequest } from 'next/server';
 import { identity } from '@/src/lib/access';
 import { createClient } from '@supabase/supabase-js';
@@ -45,6 +46,7 @@ function parseMode(value: unknown): Mode | null {
 }
 
 export async function POST(request: NextRequest) {
+  if (!localJson(request)) return Response.json({ ok: false }, { status: 403 });
   if (!(await identity(request))) return Response.json({ ok: false }, { status: 403 });
   try {
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;

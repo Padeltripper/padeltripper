@@ -1,3 +1,4 @@
+import { localJson } from '@/src/lib/portal';
 import { isAdmin } from '@/src/lib/access';
 import { createClient } from '@supabase/supabase-js';
 
@@ -15,6 +16,7 @@ function normalize(value: unknown): string {
 }
 
 export async function POST(request: Request) {
+  if (!localJson(request)) return Response.json({ ok: false }, { status: 403 });
   try {
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -30,8 +32,8 @@ export async function POST(request: Request) {
       return Response.json({ ok: false, error: 'Invalid request body.' }, { status: 400 });
     }
 
-    const email = normalize(body.email).toLowerCase();
-    const password = normalize(body.password);
+    const email = normalize(body?.email).toLowerCase();
+    const password = typeof body?.password === 'string' ? body.password : '';
     if (!email || !password) {
       return Response.json({ ok: false, error: 'Email and password are required.' }, { status: 400 });
     }
@@ -61,7 +63,7 @@ export async function POST(request: Request) {
     return response;
   } catch (error) {
     return Response.json(
-      { ok: false, error: error instanceof Error ? error.message : 'Login failed.' },
+      { ok: false, error: 'Login failed.' },
       { status: 500 },
     );
   }

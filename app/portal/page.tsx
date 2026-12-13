@@ -23,6 +23,7 @@ export default function Portal() {
       if (!res.ok && (body || res.status !== 401)) throw Error();
       set(await res.json());
     } catch {
+      set(null);
       notify(
         'Unable to access the portal. Check your login or contact Padel Tripper.',
       );
@@ -32,6 +33,17 @@ export default function Portal() {
   }
   useEffect(() => {
     void load();
+    // An iPhone can restore an old report from the back/forward cache.
+    const hide = () => set(null);
+    const restore = (event: PageTransitionEvent) => {
+      if (event.persisted) void load();
+    };
+    window.addEventListener('pagehide', hide);
+    window.addEventListener('pageshow', restore);
+    return () => {
+      window.removeEventListener('pagehide', hide);
+      window.removeEventListener('pageshow', restore);
+    };
   }, []);
   const link = data
     ? window.location.origin + '/events?ref=' + data.code + '#booking'
@@ -66,7 +78,7 @@ export default function Portal() {
                 Your booking link
               </h2>
               <p>
-                Code <strong>{data.code}</strong> ·{' '}
+                Code <strong className="break-all">{data.code}</strong> ·{' '}
                 {data.rate
                   ? data.kind === 'fixed'
                     ? money(data.rate) + ' per confirmed booking'

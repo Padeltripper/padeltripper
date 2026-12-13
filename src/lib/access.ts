@@ -1,7 +1,7 @@
 import { NextRequest } from 'next/server';
 
 export function isAdmin(id?: string) {
-  return !!id && (process.env.PT_ADMIN_USER_IDS || '').split(',').some(value => value.trim() === id);
+  return !!id && (process.env.PT_ADMIN_USER_IDS || '').split(',').some(value => value.trim().toLowerCase() === id.toLowerCase());
 }
 
 export async function identity(request: NextRequest, partner = false): Promise<string | null> {
