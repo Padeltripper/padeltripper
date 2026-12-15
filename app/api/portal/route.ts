@@ -5,9 +5,32 @@ import { service, reply, localJson } from '@/src/lib/portal';
 export const runtime = 'edge';
 
 async function report(id: string) {
-  const { data, error } = await service().rpc('pt_report', { account: id });
+  const db = service();
+  const { data, error } = await db.rpc('pt_report', { account: id });
   if (error) return reply(null, 503);
-  return data ? reply(data) : reply(null, 403);
+  if (!data) return reply(null, 403);
+  const { data: rows, error: rowError } = await db.from('quotations')
+    .select('id,full_name,num_participants,status,events(start_date,end_date,status)')
+    .eq('referral_code', data.code).eq('is_test', false)
+    .order('id', { ascending: false });
+  const { data: fees, error: feeError } = await db.from('pt_booking_fees')
+    .select('id,booked,completed,fee,holiday_status')
+    .eq('referral_code', data.code).eq('is_test', false);
+  if (rowError || feeError) return reply(null, 503);
+  const byId = new Map(fees.map(f => [f.id, f]));
+  const history = rows.flatMap(q => {
+    const f = byId.get(q.id);
+    if (!f || /TEST/i.test(q.status || '')) return [];
+    const event = Array.isArray(q.events) ? q.events[0] : q.events;
+    const cancelled = /CANCEL/i.test(q.status || '') || /CANCEL/i.test(f.holiday_status || '');
+    return [{ id: q.id, name: q.full_name, players: q.num_participants,
+      start: event?.start_date ?? null, end: event?.end_date ?? null,
+      status: cancelled ? 'Cancelled' : f.booked ? 'Confirmed' : 'Enquiry',
+      fee: !cancelled && f.booked ? f.fee : null,
+      commissionStatus: cancelled ? 'Not payable' : !f.booked ? 'Awaiting confirmation' :
+        f.fee == null ? 'Awaiting review' : f.completed ? 'Earned' : 'Awaiting holiday completion' }];
+  });
+  return reply({ ...data, history });
 }
 export async function GET(req: NextRequest) {
   const id = await identity(req, true);
