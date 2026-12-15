@@ -38,3 +38,5 @@ The check validates the staging URL, staff UID, disabled mail and legacy JWT pro
 ## Preview build request
 
 2026-12-15: Approved preview-only build to validate the configured staging environment. Do not merge into production.
+
+Preview branch inclusion confirmed in Cloudflare before retrying the build.
