@@ -4,7 +4,10 @@ const ref = 'uhdeqzcqrkcxlvvqfdye';
 function check(ok, name) {
   if (!ok) throw Error('Preview stopped. Check ' + name);
 }
-check(env.NEXT_PUBLIC_SUPABASE_URL === 'https://' + ref + '.supabase.co', 'NEXT_PUBLIC_SUPABASE_URL');
+const expectedUrl = 'https://' + ref + '.supabase.co';
+const actualUrl = env.NEXT_PUBLIC_SUPABASE_URL;
+console.log('Preview URL diagnostic: ' + (!actualUrl ? 'missing or empty' : actualUrl === expectedUrl ? 'exact match' : actualUrl.trim() === expectedUrl ? 'whitespace mismatch' : 'different value') + '; mail variable present: ' + Boolean(env.RESEND_API_KEY) + '; admin variable present: ' + Boolean(env.PT_ADMIN_USER_IDS));
+check(actualUrl === expectedUrl, 'NEXT_PUBLIC_SUPABASE_URL');
 check(env.RESEND_API_KEY === 'PT_STAGING_NO_MAIL', 'RESEND_API_KEY');
 check(env.PT_ADMIN_USER_IDS === 'c81cb56a-1c8e-4cd9-8810-6b5288da3c8d', 'PT_ADMIN_USER_IDS');
 // Legacy JWT payload checks catch mixed projects. Supabase verifies signatures.
