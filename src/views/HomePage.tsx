@@ -4,12 +4,13 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import TrustpilotReviewHighlights from '../components/TrustpilotReviewHighlights';
 import Image from 'next/image';
-import { Calendar, Star, ArrowRight, Trophy, Handshake, Check, Play } from 'lucide-react';
+import { Calendar, Star, ArrowRight, MessageCircle, Mail, Check, Play } from 'lucide-react';
 import { FUTURE_EVENTS, getVisiblePromoNote } from '../data/events';
 import { toDualCurrencyDisplay } from '../lib/pricing';
 
 const tripVideoId = 'mNUro3nBPoE';
 const tripVideoTitle = 'Inside a Padel Tripper holiday in Alicante';
+const chatUrl = `https://wa.me/447939870682?text=${encodeURIComponent('Hi Ollie, I’m interested in a padel holiday in Alicante and have a few questions.')}`;
 
 export default function HomePage() {
   const [loadDesktopVideo, setLoadDesktopVideo] = useState(false);
@@ -65,24 +66,35 @@ export default function HomePage() {
           Padel holidays <br />
       <span className="text-brand-red">in Alicante</span>
             </h1>
-            <p className="text-lg text-white/70 mb-4 md:mb-7 max-w-lg leading-relaxed font-light">
-        Fully hosted four-day padel holidays in Spain. Professional coaching, social matches, sunshine and great company. Come alone or with friends.
+            <p className="mb-3 max-w-2xl text-lg font-semibold leading-snug text-white md:text-2xl">
+              Experience Alicante like a local.
             </p>
-            <div className="mb-3 md:mb-5 space-y-2 text-sm font-medium text-white">
-  <p>
-    <span className="text-green-400">★★★★★</span> Five-star Trustpilot reviews
-  </p>
-  <p>✓ Financially protected through PTS</p>
-  <p>✓ All padel venues within five minutes of your hotel</p>
-</div>
-            <div className="mt-6 flex flex-wrap gap-4">
+            <p className="mb-5 max-w-xl text-base leading-relaxed text-white md:mb-6 md:text-lg">
+              Join Ollie, your locally based host, for four days of professional coaching, social matches and great company. We live here, play here and know the courts. Come alone or with friends.
+            </p>
+            <div className="mb-4 grid max-w-xl grid-cols-2 gap-x-4 gap-y-3 text-sm text-white sm:gap-x-6">
+              <p><strong className="block text-lg">700+</strong> Local events hosted</p>
+              <p><strong className="block text-lg">2,000+</strong> Local community members</p>
+              <p><span className="block text-green-400" aria-hidden="true">★★★★★</span> Five-star Trustpilot reviews</p>
+              <p className="flex items-center gap-2"><Check size={18} className="shrink-0 text-green-400" aria-hidden="true" /> Financially protected through PTS</p>
+            </div>
+            <p className="mb-1 text-sm text-white">All padel venues within five minutes of your hotel.</p>
+            <div className="mt-5 flex flex-wrap gap-3">
               <Link
                 href="/events"
                 className="w-full sm:w-auto px-10 py-4 rounded-full bg-brand-red text-white font-semibold uppercase tracking-widest text-sm text-center hover:bg-white hover:text-brand-dark transition-all duration-300"
               >
-                View Holiday Dates
+                Explore Holiday Dates
               </Link>
-              
+              <a
+                href={chatUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/80 bg-black/20 px-8 py-4 text-center text-sm font-semibold uppercase tracking-widest text-white transition-colors hover:bg-white hover:text-brand-dark sm:w-auto"
+              >
+                <MessageCircle size={18} aria-hidden="true" />
+                Chat with Ollie
+              </a>
             </div>
           
           </div>
@@ -109,7 +121,44 @@ export default function HomePage() {
             ))}
           </div>
           <p className="mt-4 text-xs text-stone-500">Typical schedule; session times may vary subject to court availability.</p>
-          <Link href="/events#full-itinerary" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-red underline underline-offset-4">Explore the full itinerary &amp; FAQs <ArrowRight size={14} /></Link>
+          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <Link href="/events#full-itinerary" className="inline-flex items-center gap-2 text-sm font-semibold text-brand-red underline underline-offset-4">Explore the full itinerary &amp; FAQs <ArrowRight size={14} /></Link>
+            <a href="#meet-ollie" className="inline-flex items-center gap-2 text-sm font-semibold text-brand-dark underline underline-offset-4">Got a question? Chat with Ollie <MessageCircle size={16} aria-hidden="true" /></a>
+          </div>
+        </div>
+      </section>
+
+      {/* Meet your host and ask a question without starting a booking */}
+      <section id="meet-ollie" className="scroll-mt-24 border-y border-stone-200 bg-white px-6 py-12 md:py-16" aria-labelledby="meet-ollie-heading">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-14">
+          <div className="relative mx-auto aspect-[4/3] w-full max-w-sm overflow-hidden rounded-2xl bg-brand-light md:aspect-[4/5]">
+            <Image
+              src="/images/ollie.jpg"
+              alt="Ollie, founder and local host of Padel Tripper"
+              fill
+              sizes="(max-width: 768px) 90vw, 384px"
+              className="object-cover object-[center_35%]"
+            />
+          </div>
+          <div>
+            <h2 id="meet-ollie-heading" className="mb-4 font-serif text-3xl font-black uppercase text-brand-dark md:text-5xl">
+              Meet <span className="text-brand-red">Ollie</span>
+            </h2>
+            <div className="max-w-xl space-y-4 text-base leading-relaxed text-stone-700">
+              <p>I live in Alicante and started Alicante Social Padel to bring people together through the game. Our community now has over 2,000 members and we&apos;ve organised more than 700 local events.</p>
+              <p>I know the local clubs, the coaches and the best places to unwind after a game. I&apos;ll be here to look after you throughout your holiday, from arrival to departure.</p>
+              <p>Whether you&apos;re travelling solo, coming with friends or organising a club trip, just get in touch. I&apos;m happy to answer your questions before you decide to book.</p>
+            </div>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <a href={chatUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-brand-red px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-dark sm:w-auto">
+                <MessageCircle size={18} aria-hidden="true" /> Chat on WhatsApp
+              </a>
+              <a href="mailto:hello@padeltripper.com?subject=Padel%20holiday%20enquiry" className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-stone-300 px-6 py-3 text-sm font-semibold text-brand-dark transition-colors hover:border-brand-dark sm:w-auto">
+                <Mail size={18} aria-hidden="true" /> Email Ollie
+              </a>
+            </div>
+            <Link href="/about" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-dark underline underline-offset-4">More about Padel Tripper <ArrowRight size={14} /></Link>
+          </div>
         </div>
       </section>
 
