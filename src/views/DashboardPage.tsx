@@ -513,6 +513,7 @@ export default function DashboardPage() {
           <p className={`${isLight ? 'text-slate-600' : 'text-white/60'} mt-4 max-w-3xl`}>
             Semi-automatic workflow with manual confirmation checkpoints for hotel, payment and coaches.
           </p>
+          <a className="mr-4 underline" href="/dashboard/partners">Partner commissions</a>
           <button
             type="button"
             onClick={handleLogout}

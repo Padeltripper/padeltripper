@@ -1,28 +1,7 @@
+import { identity } from './src/lib/access';
 import { NextRequest, NextResponse } from 'next/server';
 
 const SESSION_COOKIE = 'pt_dashboard_token';
-
-async function isValidDashboardSession(request: NextRequest): Promise<boolean> {
-  const token = request.cookies.get(SESSION_COOKIE)?.value;
-  if (!token) return false;
-
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!supabaseUrl || !anonKey) return false;
-
-  try {
-    const response = await fetch(`${supabaseUrl}/auth/v1/user`, {
-      method: 'GET',
-      headers: {
-        apikey: anonKey,
-        Authorization: `Bearer ${token}`,
-      },
-    });
-    return response.ok;
-  } catch {
-    return false;
-  }
-}
 
 export async function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
@@ -34,7 +13,7 @@ export async function middleware(request: NextRequest) {
   if (isDashboardAuthApi) return NextResponse.next();
 
   const isLoginPage = pathname === '/dashboard/login';
-  const valid = await isValidDashboardSession(request);
+  const valid = await identity(request);
 
   if (isLoginPage) {
     if (valid) {

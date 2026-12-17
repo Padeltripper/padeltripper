@@ -1,3 +1,5 @@
+import { NextRequest } from 'next/server';
+import { identity } from '@/src/lib/access';
 import { createClient } from '@supabase/supabase-js';
 import { ALL_EVENTS } from '@/src/data/events';
 
@@ -16,10 +18,11 @@ function toIsoDate(value: unknown): string | null {
   return parsed.toISOString().slice(0, 10);
 }
 
-export async function GET() {
+export async function GET(request: NextRequest) {
+  if (!(await identity(request))) return Response.json({ ok: false }, { status: 403 });
   try {
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
     if (!supabaseUrl || !supabaseKey) {
       return Response.json({ ok: false, error: 'Missing Supabase configuration.' }, { status: 500 });
@@ -86,15 +89,11 @@ export async function GET() {
               .toISOString()
               .slice(0, 10)
             : null);
-        const eventEndDate = endDate ? new Date(`${endDate}T00:00:00`) : null;
-        const isCompleted = Boolean(eventEndDate && !Number.isNaN(eventEndDate.getTime()) && eventEndDate.getTime() < today.getTime());
-        const normalizedStatus = isCompleted ? 'COMPLETED' : (typeof eventRow.status === 'string' ? eventRow.status : 'AVAILABLE');
-
         return {
           ...eventRow,
           start_date: startDate,
           end_date: endDate,
-          status: normalizedStatus,
+          status: eventRow.status ?? 'AVAILABLE',
         };
       })
       .sort((a, b) => {
@@ -137,7 +136,7 @@ export async function GET() {
         tailored_requests,
       },
       warnings: optionalErrors,
-    });
+    }, { headers: { 'Cache-Control': 'private, no-store' } });
   } catch (error) {
     return Response.json(
       {
