@@ -1,3 +1,4 @@
+import { mailKey } from '@/src/lib/staging';
 import { createClient } from '@supabase/supabase-js';
 
 export const runtime = 'edge';
@@ -54,6 +55,8 @@ async function sendResendEmail(
     reply_to?: string;
   },
 ): Promise<void> {
+  // Non-secret staging placeholder. Never contact the provider in this mode.
+  if (resendApiKey === 'PT_STAGING_NO_MAIL') return;
   const response = await fetch(resendApiUrl, {
     method: 'POST',
     headers: {
@@ -78,7 +81,7 @@ export async function OPTIONS() {
 
 export async function POST(request: Request) {
   try {
-    const resendApiKey = process.env.RESEND_API_KEY;
+    const resendApiKey = mailKey(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.RESEND_API_KEY);
     const fromEmail = normalize(process.env.RESEND_FROM_EMAIL) || fallbackFromEmail;
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -118,6 +121,8 @@ export async function POST(request: Request) {
 
     const reference = generatePartnerReference();
 
+    if (resendApiKey === 'PT_STAGING_NO_MAIL' && (!supabaseUrl || !supabaseKey))
+      return Response.json({ ok: false }, { status: 503 });
     if (supabaseUrl && supabaseKey) {
       const supabase = createClient(supabaseUrl, supabaseKey);
       const { error: partnerInsertError } = await supabase.from('partner_enquiries').insert({
@@ -131,6 +136,7 @@ export async function POST(request: Request) {
         source: 'website_partners_form',
       });
       if (partnerInsertError) {
+        if (resendApiKey === 'PT_STAGING_NO_MAIL') return Response.json({ ok: false }, { status: 503 });
         console.error('Partner enquiry DB insert failed:', partnerInsertError.message);
       }
     }

@@ -7,6 +7,7 @@ import { ChevronDown } from 'lucide-react';
 import { ALL_EVENTS, FUTURE_EVENTS } from '../data/events';
 import { toDualCurrencyDisplay } from '../lib/pricing';
 import { getBookingAttribution, trackBookingResult } from '../lib/measurement';
+import { getPartnerReferral } from '../lib/referral';
 
 interface BookingFormProps {
   selectedEventId?: number | null;
@@ -549,6 +550,10 @@ export default function BookingForm({ selectedEventId, priceOverrides }: Booking
     window.addEventListener('pointerdown', handlePointerDown);
     return () => window.removeEventListener('pointerdown', handlePointerDown);
   }, [isCountryCodeOpen]);
+
+  useEffect(() => {
+    setReferralCode(getPartnerReferral());
+  }, []);
 
   const selectedEvent = ALL_EVENTS.find(event => String(event.id) === eventId);
   const selectableEvents = FUTURE_EVENTS.filter(event => event.status !== 'Sold Out');

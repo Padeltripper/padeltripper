@@ -22,3 +22,7 @@ UTM fields and GCLID are captured globally after consent and retained for the se
 - Verify auto-tagging in Google Ads and use Tag Assistant to check the tag on the deployed website. A synthetic GCLID must never be treated as evidence of real Ads attribution. The first genuine ad-origin enquiry is the final attribution check; Ads reporting is not instantaneous.
 
 Sources: [Google conversion setup](https://developers.google.com/tag-platform/devguides/conversions), [transaction-ID deduplication](https://support.google.com/google-ads/answer/6386790), [consent mode](https://developers.google.com/tag-platform/security/guides/consent).
+
+## Partner portal previews
+
+Google measurement and campaign attribution are disabled on all non-production hostnames, even when optional cookies are accepted. Partner referral attribution remains separate and can work on the protected preview without recording test enquiries in live Google Ads or GA4. Run `node --experimental-strip-types --test tests/measurement.test.mjs tests/referral.test.mjs` to verify both behaviours.

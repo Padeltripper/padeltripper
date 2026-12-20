@@ -11,7 +11,8 @@ type Attribution = Record<(typeof attributionFields)[number], string>;
 type MeasurementWindow = Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void };
 
 export function hasMeasurementConsent(): boolean {
-  try { return typeof window !== 'undefined' && window.localStorage.getItem(COOKIE_CHOICE_KEY) === 'yes'; }
+  // Preview and local bookings must never enter live Google Ads or Analytics reporting.
+  try { return typeof window !== 'undefined' && ['padeltripper.com', 'www.padeltripper.com'].includes(window.location.hostname) && window.localStorage.getItem(COOKIE_CHOICE_KEY) === 'yes'; }
   catch { return false; }
 }
 

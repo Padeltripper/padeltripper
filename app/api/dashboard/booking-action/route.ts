@@ -1,3 +1,6 @@
+import { localJson } from '@/src/lib/portal';
+import { NextRequest } from 'next/server';
+import { identity } from '@/src/lib/access';
 import { createClient } from '@supabase/supabase-js';
 
 export const runtime = 'edge';
@@ -22,10 +25,12 @@ function normalizeAction(action: unknown): ActionType | null {
   return allowed.includes(action as ActionType) ? (action as ActionType) : null;
 }
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
+  if (!localJson(request)) return Response.json({ ok: false }, { status: 403 });
+  if (!(await identity(request))) return Response.json({ ok: false }, { status: 403 });
   try {
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
     if (!supabaseUrl || !supabaseKey) {
       return Response.json({ ok: false, error: 'Missing Supabase configuration.' }, { status: 500 });
@@ -36,7 +41,7 @@ export async function POST(request: Request) {
     const action = normalizeAction(body.action);
     const previewBody = typeof body.preview_body === 'string' ? body.preview_body.trim() : '';
 
-    if (!Number.isFinite(quotationId) || quotationId <= 0 || !action) {
+    if (!Number.isSafeInteger(quotationId) || quotationId <= 0 || !action) {
       return Response.json({ ok: false, error: 'Invalid quotation_id or action.' }, { status: 400 });
     }
 
@@ -50,7 +55,7 @@ export async function POST(request: Request) {
         updated_at: now,
       },
       { onConflict: 'quotation_id' },
-    );
+    ).throwOnError();
 
     const workflowPatch: Record<string, string> = { updated_at: now };
     const quotationPatch: Record<string, string> = {};
@@ -75,10 +80,15 @@ export async function POST(request: Request) {
       quotationPatch.status = 'CONFIRMED';
     }
 
-    await supabase.from('booking_workflows').update(workflowPatch).eq('quotation_id', quotationId);
+    await supabase.from('booking_workflows').update(workflowPatch).eq('quotation_id', quotationId).throwOnError();
 
     if (Object.keys(quotationPatch).length > 0) {
-      await supabase.from('quotations').update(quotationPatch).eq('id', quotationId);
+      const update = supabase.from('quotations').update(quotationPatch).eq('id', quotationId);
+      // Operational notifications must not remove commission eligibility.
+      if (action !== 'mark_paid' && action !== 'mark_confirmed') {
+        update.not('status', 'ilike', 'paid').not('status', 'ilike', 'confirmed').not('status', 'ilike', '*cancel*');
+      }
+      await update.throwOnError();
     }
 
     await supabase.from('booking_status_history').insert({
@@ -86,14 +96,14 @@ export async function POST(request: Request) {
       action_type: action,
       notes: previewBody || null,
       created_at: now,
-    });
+    }).throwOnError();
 
     return Response.json({ ok: true });
   } catch (error) {
     return Response.json(
       {
         ok: false,
-        error: error instanceof Error ? error.message : 'Booking action failed.',
+        error: 'Booking action failed. Refresh to check the current status.',
       },
       { status: 500 },
     );

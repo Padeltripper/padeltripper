@@ -14,7 +14,7 @@ function events() { return (window.dataLayer || []).map(entry => Array.from(entr
 
 beforeEach(async () => {
   local = storage(); session = storage(); scripts = [];
-  globalThis.window = { localStorage: local, sessionStorage: session, location: { search: '' } };
+  globalThis.window = { localStorage: local, sessionStorage: session, location: { hostname: 'padeltripper.com', search: '' } };
   globalThis.document = {
     getElementById: id => scripts.find(script => script.id === id),
     createElement: () => ({}), head: { appendChild: script => scripts.push(script) },
@@ -110,5 +110,17 @@ test('withdrawal removes stored attribution and prevents later conversions', () 
   measurement.clearMeasurementAttribution();
   assert.equal(session.getItem('pt_attribution'), null);
   assert.equal(measurement.trackBookingResult(true, { ok: true, quotation_id: 46 }, 'test'), false);
+  assert.equal(events().length, 0);
+});
+
+
+test('preview bookings cannot send production tracking, even with cookie consent', () => {
+  local.setItem(measurement.COOKIE_CHOICE_KEY, 'yes');
+  window.location.hostname = 'dev-partner-portal.padeltripper.pages.dev';
+  window.location.search = '?gclid=synthetic-preview';
+  measurement.startMeasurement();
+  assert.equal(measurement.trackBookingResult(true, { ok: true, quotation_id: 1 }, 'preview'), false);
+  assert.equal(measurement.getBookingAttribution().gclid, '');
+  assert.equal(scripts.length, 0);
   assert.equal(events().length, 0);
 });
