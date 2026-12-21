@@ -21,6 +21,7 @@ import BookingForm from '@/src/components/BookingForm';
 import { FUTURE_EVENTS, getVisiblePromoNote } from '@/src/data/events';
 import { landingTestimonials, padelHolidayFaqs } from '@/src/data/padelHolidaysSpain';
 import { toDualCurrencyDisplay } from '@/src/lib/pricing';
+import PaymentSummary from '@/src/components/PaymentSummary';
 
 const alicanteHighlights = [
   {
@@ -380,6 +381,7 @@ export default function PadelHolidaysSpainPage() {
                       <p className="font-serif text-lg font-black text-brand-red">
                         From {toDualCurrencyDisplay(event.price)}
                       </p>
+                      <p className="mt-2 text-xs font-semibold text-white/85"><PaymentSummary startDate={event.startDate} /></p>
                     </div>
                     <button
                       type="button"

@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import { ALL_EVENTS } from '../data/events';
+import { BALANCE_DUE_DAYS, DEPOSIT_AMOUNT_GBP, getPaymentFlow, type PaymentFlow } from './paymentTerms';
 
 export interface BookingEnv {
   NEXT_PUBLIC_SUPABASE_URL?: string;
@@ -76,7 +77,7 @@ interface NormalizedBooking {
   gclid: string;
 }
 
-type PaymentEmailFlow = 'deposit' | 'full_payment';
+type PaymentEmailFlow = PaymentFlow;
 const opsEmail = 'hello@padeltripper.com';
 
 export const corsHeaders: Record<string, string> = {
@@ -134,7 +135,8 @@ function normalizeBookingPayload(raw: BookingPayload): { booking?: NormalizedBoo
   const event_id = Number(raw.event_id);
   const full_name = normalizeString(raw.full_name);
   const email = normalizeString(raw.email);
-  const phone = normalizePhone(normalizeString(raw.phone));
+  const rawPhone = normalizeString(raw.phone);
+  const phone = normalizePhone(rawPhone);
   const participants = Array.isArray(raw.participants) ? normalizeParticipants(raw.participants) : [];
   const num_participants = Number(raw.num_participants);
 
@@ -150,10 +152,7 @@ function normalizeBookingPayload(raw: BookingPayload): { booking?: NormalizedBoo
   if (!isValidEmail(email)) {
     return { error: 'Please enter a valid email address.' };
   }
-  if (!phone) {
-    return { error: 'phone is required.' };
-  }
-  if (!isValidInternationalPhone(phone)) {
+  if (rawPhone && !isValidInternationalPhone(phone)) {
     return { error: 'Please enter a valid phone number with country code.' };
   }
   if (!Number.isFinite(num_participants) || num_participants <= 0) {
@@ -223,7 +222,7 @@ function buildAdminHtml(quotationId: number, booking: NormalizedBooking): string
       <tr><td style="padding:5px 0;color:#888;">Event</td><td style="padding:5px 0;">${escapeHtml(eventLabel)}</td></tr>
       <tr><td style="padding:5px 0;color:#888;">Lead Booker</td><td style="padding:5px 0;">${escapeHtml(booking.full_name)}</td></tr>
       <tr><td style="padding:5px 0;color:#888;">Email</td><td style="padding:5px 0;">${escapeHtml(booking.email)}</td></tr>
-      <tr><td style="padding:5px 0;color:#888;">Phone</td><td style="padding:5px 0;">${escapeHtml(booking.phone)}</td></tr>
+      <tr><td style="padding:5px 0;color:#888;">Phone</td><td style="padding:5px 0;">${escapeHtml(booking.phone || 'Not provided')}</td></tr>
       <tr><td style="padding:5px 0;color:#888;">Participants</td><td style="padding:5px 0;">${booking.num_participants}</td></tr>
       <tr><td style="padding:5px 0;color:#888;">Referral Code</td><td style="padding:5px 0;">${escapeHtml(booking.referral_code || '—')}</td></tr>
       <tr><td style="padding:5px 0;color:#888;">Other Information</td><td style="padding:5px 0;">${escapeHtml(booking.special_requests || '—')}</td></tr>
@@ -237,8 +236,8 @@ function buildCustomerHtml(booking: NormalizedBooking, paymentFlow: PaymentEmail
   const eventLabel = booking.event_name || `Event #${booking.event_id}`;
   const paymentParagraph =
     paymentFlow === 'deposit'
-      ? 'Once availability is confirmed, we will send your booking details and deposit payment instructions.'
-      : 'Once availability is confirmed, we will send your booking details and full payment instructions.';
+      ? `Once availability is confirmed, we will send your booking details and instructions for the £${DEPOSIT_AMOUNT_GBP} deposit per person. The remaining balance is due ${BALANCE_DUE_DAYS} days before arrival.`
+      : `Once availability is confirmed, we will send your booking details and full payment instructions, as payment in full is due for bookings within ${BALANCE_DUE_DAYS} days of arrival.`;
 
   return `
 <div style="font-family:Arial,Helvetica,sans-serif;background:#ffffff;">
@@ -311,15 +310,7 @@ function buildCustomerHtml(booking: NormalizedBooking, paymentFlow: PaymentEmail
 
 function getPaymentEmailFlow(startDateRaw: string | null | undefined, eventId: number): PaymentEmailFlow {
   const fallbackStartDate = ALL_EVENTS.find(event => event.id === eventId)?.startDate || null;
-  const effectiveStartDate = startDateRaw || fallbackStartDate;
-  if (!effectiveStartDate) return 'full_payment';
-
-  const eventDate = new Date(`${effectiveStartDate}T00:00:00Z`);
-  if (Number.isNaN(eventDate.getTime())) return 'full_payment';
-
-  const now = new Date();
-  const daysUntilEvent = Math.floor((eventDate.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
-  return daysUntilEvent > 93 ? 'deposit' : 'full_payment';
+  return getPaymentFlow(startDateRaw || fallbackStartDate);
 }
 
 function isMissingColumnError(error: { code?: string; message?: string } | null | undefined): boolean {
@@ -409,7 +400,7 @@ function buildBackupHtml(booking: NormalizedBooking, reason: string, backupCsv: 
       <tr><td style="padding:5px 0;color:#888;">Event</td><td style="padding:5px 0;">${escapeHtml(eventLabel)}</td></tr>
       <tr><td style="padding:5px 0;color:#888;">Lead Booker</td><td style="padding:5px 0;">${escapeHtml(booking.full_name)}</td></tr>
       <tr><td style="padding:5px 0;color:#888;">Email</td><td style="padding:5px 0;">${escapeHtml(booking.email)}</td></tr>
-      <tr><td style="padding:5px 0;color:#888;">Phone</td><td style="padding:5px 0;">${escapeHtml(booking.phone)}</td></tr>
+      <tr><td style="padding:5px 0;color:#888;">Phone</td><td style="padding:5px 0;">${escapeHtml(booking.phone || 'Not provided')}</td></tr>
       <tr><td style="padding:5px 0;color:#888;">Participants</td><td style="padding:5px 0;">${booking.num_participants}</td></tr>
       <tr><td style="padding:5px 0;color:#888;">Referral Code</td><td style="padding:5px 0;">${escapeHtml(booking.referral_code || '—')}</td></tr>
       <tr><td style="padding:5px 0;color:#888;">Other Information</td><td style="padding:5px 0;">${escapeHtml(booking.special_requests || '—')}</td></tr>
@@ -581,7 +572,7 @@ export async function handleBookingRequest(request: Request, env: BookingEnv): P
         event_id: booking.event_id,
         full_name: booking.full_name,
         email: booking.email,
-        phone: booking.phone,
+        phone: booking.phone || null,
         num_participants: booking.num_participants,
         accommodation_type: booking.accommodation_type,
         dietary_requirements: booking.dietary_requirements,

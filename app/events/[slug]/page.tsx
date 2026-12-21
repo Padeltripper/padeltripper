@@ -8,6 +8,7 @@ import { ALL_EVENTS, getEventBySlug, getEventSlug, getVisiblePromoNote } from '@
 import { padelHolidayFaqs } from '@/src/data/padelHolidaysSpain';
 import { SITE_URL } from '@/src/lib/seo';
 import { toDualCurrencyDisplay } from '@/src/lib/pricing';
+import PaymentSummary from '@/src/components/PaymentSummary';
 
 interface EventDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -209,6 +210,9 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
                 <p className="mt-1 font-serif text-xl font-black text-white">+£{event.startDate >= '2027-01-01' ? 150 : 200}</p>
               </div>
             </div>
+            {event.status !== 'Sold Out' && event.startDate >= new Date().toISOString().slice(0, 10) && (
+              <p className="mt-4 text-sm font-semibold text-white"><PaymentSummary startDate={event.startDate} /></p>
+            )}
           </div>
         </section>
 
@@ -294,7 +298,7 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
                 <>
                   <div className="mb-4">
                     <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-brand-red">Enquire</p>
-                    <h2 className="mt-2 font-serif text-2xl font-black uppercase text-brand-dark">Book This Date</h2>
+                    <h2 className="mt-2 font-serif text-2xl font-black uppercase text-brand-dark">Enquire about this trip</h2>
                   </div>
                   <BookingForm selectedEventId={event.id} />
                 </>

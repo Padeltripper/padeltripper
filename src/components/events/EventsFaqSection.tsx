@@ -99,9 +99,9 @@ export default function EventsFaqSection() {
 
             <AccordionItem title="How does payment work?">
               <div className="text-stone-400 text-sm space-y-3 leading-relaxed">
-                <p>If you&apos;re booking more than 93 days before the event, you can lock in your spot with a small deposit: <strong className="text-brand-dark">&pound;150 or &euro;175</strong>.</p>
-                <p>The remaining balance is then due closer to the trip date, and we&apos;ll confirm the timeline clearly by email.</p>
-                <p>If you&apos;re booking inside 93 days, payment is made in full at the time of booking.</p>
+                <p>If you&apos;re booking more than 90 days before arrival, you can secure your place with a <strong className="text-brand-dark">&pound;200 deposit per person</strong>, subject to availability and confirmation.</p>
+                <p>The remaining balance is due 90 days before arrival.</p>
+                <p>For bookings within 90 days of arrival, full payment is required at the time of booking.</p>
               </div>
             </AccordionItem>
 

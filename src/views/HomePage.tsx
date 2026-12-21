@@ -7,6 +7,7 @@ import Image from 'next/image';
 import { Calendar, Star, ArrowRight, MessageCircle, Mail, Check, Play } from 'lucide-react';
 import { FUTURE_EVENTS, getVisiblePromoNote } from '../data/events';
 import { toDualCurrencyDisplay } from '../lib/pricing';
+import PaymentSummary from '@/src/components/PaymentSummary';
 
 const tripVideoId = 'mNUro3nBPoE';
 const tripVideoTitle = 'Inside a Padel Tripper holiday in Alicante';
@@ -231,6 +232,9 @@ export default function HomePage() {
                         <p className="text-xs text-stone-500">Per person</p>
                       </div>
                     </div>
+                    {event.status !== 'Sold Out' && (
+                      <p className="mt-3 text-xs font-semibold text-brand-dark"><PaymentSummary startDate={event.startDate} /></p>
+                    )}
                   </div>
                   <div className="space-y-2 mb-5 flex-1">
                     {(() => {
@@ -287,7 +291,7 @@ export default function HomePage() {
                         : 'bg-brand-dark text-white hover:bg-brand-red'
                     }`}
                   >
-                    {event.status === 'Sold Out' ? 'Sold Out' : 'Book This Trip'}
+                    {event.status === 'Sold Out' ? 'Sold Out' : 'Enquire about this trip'}
                   </Link>
                 </div>
               </div>

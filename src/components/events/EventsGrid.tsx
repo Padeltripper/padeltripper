@@ -4,6 +4,7 @@ import { motion } from 'motion/react';
 import { Calendar, Check, Clock, Star } from 'lucide-react';
 import { getEventSlug, getVisiblePromoNote, type PadelEvent } from '@/src/data/events';
 import { toDualCurrencyDisplay } from '@/src/lib/pricing';
+import PaymentSummary from '@/src/components/PaymentSummary';
 
 interface EventsGridProps {
   events: PadelEvent[];
@@ -57,6 +58,9 @@ export default function EventsGrid({ events, onSelectEvent }: EventsGridProps) {
                 </div>
               </div>
 
+              {event.status !== 'Sold Out' && (
+                <p className="relative z-[2] mb-4 text-sm font-semibold text-brand-dark"><PaymentSummary startDate={event.startDate} /></p>
+              )}
               <div className="relative z-[2] space-y-2 mb-6 md:mb-7 flex-1">
                 {(() => {
                   const promoNote = getVisiblePromoNote(event);
@@ -129,7 +133,7 @@ export default function EventsGrid({ events, onSelectEvent }: EventsGridProps) {
                   onClick={() => onSelectEvent(event.id)}
                   className="relative z-[2] block w-full py-3.5 bg-brand-dark text-white text-center font-semibold uppercase tracking-widest text-xs rounded-full hover:bg-brand-red transition-all duration-300 mt-auto"
                 >
-                  Book This Trip
+                  Enquire about this trip
                 </a>
               )}
             </motion.div>
