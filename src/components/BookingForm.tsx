@@ -6,6 +6,8 @@ import { useRouter } from 'next/navigation';
 import { ChevronDown } from 'lucide-react';
 import { ALL_EVENTS, FUTURE_EVENTS } from '../data/events';
 import { toDualCurrencyDisplay } from '../lib/pricing';
+import { BALANCE_DUE_DAYS } from '../lib/paymentTerms';
+import PaymentSummary from './PaymentSummary';
 import { getBookingAttribution, trackBookingResult } from '../lib/measurement';
 
 interface BookingFormProps {
@@ -520,7 +522,6 @@ export default function BookingForm({ selectedEventId, priceOverrides }: Booking
   const [phone, setPhone] = useState('');
   const countryCodeDropdownRef = useRef<HTMLDivElement | null>(null);
   const [numParticipantsInput, setNumParticipantsInput] = useState('1');
-  const [roomRequirements, setRoomRequirements] = useState('');
   const [referralCode, setReferralCode] = useState('');
   const [otherInfo, setOtherInfo] = useState('');
   const [acceptedLegal, setAcceptedLegal] = useState(false);
@@ -557,7 +558,6 @@ export default function BookingForm({ selectedEventId, priceOverrides }: Booking
   const selectedEventBasePriceGbp = selectedEventPrice
     ? Number(selectedEventPrice.replace(/[^0-9.]/g, ''))
     : null;
-  const roomSupplementGbp = roomRequirements === 'Private room' ? 150 : 0;
   const formatGbp = (value: number) => `£${Number.isInteger(value) ? value.toFixed(0) : value.toFixed(2)}`;
   const selectedEventOriginalPrice = selectedEvent
     ? (selectedEvent.originalPrice || (priceOverrides?.[selectedEvent.id] && priceOverrides[selectedEvent.id] !== selectedEvent.price ? selectedEvent.price : null))
@@ -602,13 +602,13 @@ export default function BookingForm({ selectedEventId, priceOverrides }: Booking
     try {
       const cleanEmail = email.trim();
       const cleanPhoneDigits = normalizeLocalPhone(phone);
-      const normalizedPhone = `${phoneCountryCode} ${cleanPhoneDigits}`;
+      const normalizedPhone = phone.trim() ? `${phoneCountryCode} ${cleanPhoneDigits}` : undefined;
 
       if (!isValidEmail(cleanEmail)) {
         throw new Error('Please enter a valid email address.');
       }
 
-      if (!isValidPhone(phoneCountryCode, phone)) {
+      if (phone.trim() && !isValidPhone(phoneCountryCode, phone)) {
         throw new Error('Please enter a valid phone number with country code.');
       }
 
@@ -620,7 +620,7 @@ export default function BookingForm({ selectedEventId, priceOverrides }: Booking
         phone: normalizedPhone,
         num_participants: getNormalizedParticipants(),
         referral_code: referralCode.trim(),
-        special_requests: `Room requirements: ${roomRequirements}\n${otherInfo.trim()}`,
+        special_requests: otherInfo.trim(),
         accepted_privacy_terms: acceptedLegal,
         eligibility_confirmed: requiresEligibilityConfirmation ? confirmedEligibility : undefined,
         ...getBookingAttribution(),
@@ -660,7 +660,8 @@ export default function BookingForm({ selectedEventId, priceOverrides }: Booking
   return (
     <form onSubmit={handleSubmit} className="space-y-6 md:space-y-7 pb-2 md:pb-4">
       <div>
-        <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-brand-red mb-5">Enquiry Request</p>
+        <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-brand-red mb-2">Enquiry Request</p>
+        <p className="mb-5 text-sm text-stone-600">No payment or commitment is required to enquire. We&apos;ll confirm availability and room options personally.</p>
         <div className="mb-5 rounded-xl border border-stone-200 bg-stone-50/80 px-4 py-3">
           {selectedEvent ? (
             <div className="text-xs text-stone-600 leading-relaxed space-y-1">
@@ -687,6 +688,8 @@ export default function BookingForm({ selectedEventId, priceOverrides }: Booking
                 </span>{' '}
                 <span className="text-stone-600 font-bold">Have a whole room to yourself</span>
               </p>
+              <p className="pt-2 font-bold text-brand-dark"><PaymentSummary startDate={selectedEvent.startDate} /></p>
+              <p>For deposit bookings, the balance is due {BALANCE_DUE_DAYS} days before arrival.</p>
             </div>
           ) : (
             <p className="text-xs text-stone-600 leading-relaxed">
@@ -696,9 +699,9 @@ export default function BookingForm({ selectedEventId, priceOverrides }: Booking
         </div>
         <div className="grid md:grid-cols-2 gap-5">
           <div className="md:col-span-2">
-            <label className={labelClass}>Select Date *</label>
+            <label htmlFor="enquiry-date" className={labelClass}>Select Date *</label>
             <div className="relative">
-              <select
+              <select id="enquiry-date"
                 required
                 value={eventId}
                 onChange={e => setEventId(e.target.value)}
@@ -722,10 +725,11 @@ export default function BookingForm({ selectedEventId, priceOverrides }: Booking
           </div>
 
           <div>
-            <label className={labelClass}>Full Name *</label>
-            <input
+            <label htmlFor="enquiry-name" className={labelClass}>Full Name *</label>
+            <input id="enquiry-name"
               required
               type="text"
+              autoComplete="name"
               placeholder="Your full name"
               value={fullName}
               onChange={e => setFullName(e.target.value)}
@@ -734,8 +738,8 @@ export default function BookingForm({ selectedEventId, priceOverrides }: Booking
           </div>
 
           <div>
-            <label className={labelClass}>Email Address *</label>
-            <input
+            <label htmlFor="enquiry-email" className={labelClass}>Email Address *</label>
+            <input id="enquiry-email"
               required
               type="email"
               inputMode="email"
@@ -749,7 +753,22 @@ export default function BookingForm({ selectedEventId, priceOverrides }: Booking
           </div>
 
           <div>
-            <label className={labelClass}>Phone Number *</label>
+            <label htmlFor="enquiry-players" className={labelClass}>How Many Players *</label>
+            <input id="enquiry-players"
+              required
+              type="number"
+              min={1}
+              max={16}
+              value={numParticipantsInput}
+              onFocus={e => e.currentTarget.select()}
+              onChange={e => setNumParticipantsInput(e.target.value)}
+              onBlur={() => setNumParticipantsInput(String(getNormalizedParticipants()))}
+              className={inputClass}
+            />
+          </div>
+
+          <div>
+            <label htmlFor="enquiry-phone" className={labelClass}>Phone number (optional)</label>
             <div className="flex gap-2">
               <div ref={countryCodeDropdownRef} className="relative shrink-0" style={{ width: countryCodeWidth }}>
                 <button
@@ -793,7 +812,7 @@ export default function BookingForm({ selectedEventId, priceOverrides }: Booking
                 )}
               </div>
               <input
-                required
+                id="enquiry-phone"
                 type="tel"
                 inputMode="tel"
                 autoComplete="tel-national"
@@ -808,33 +827,9 @@ export default function BookingForm({ selectedEventId, priceOverrides }: Booking
             </div>
           </div>
 
-          <div className="md:col-span-2 md:max-w-[220px]">
-            <label className={labelClass}>How Many Players *</label>
-            <input
-              required
-              type="number"
-              min={1}
-              max={16}
-              value={numParticipantsInput}
-              onFocus={e => e.currentTarget.select()}
-              onChange={e => setNumParticipantsInput(e.target.value)}
-              onBlur={() => setNumParticipantsInput(String(getNormalizedParticipants()))}
-              className={inputClass}
-            />
-          </div>
           <div className="md:col-span-2">
-  <label className={labelClass}>Room Requirements *</label>
-   <select required id="roomRequirements" className={inputClass} value={roomRequirements} onChange={e => setRoomRequirements(e.target.value)}>
-    <option value="">Select room requirements...</option>
-    <option value="Shared room">Shared room</option>
-    <option value="Private room">Private room (+£150 per person)</option>
-    <option value="Mixed rooms">Combination of shared and private rooms</option>
-  </select>
-</div>
-
-          <div className="md:col-span-2">
-            <label className={labelClass}>Referral Code</label>
-            <input
+            <label htmlFor="enquiry-referral" className={labelClass}>Referral code (optional)</label>
+            <input id="enquiry-referral"
               type="text"
               inputMode="text"
               autoComplete="off"
@@ -847,10 +842,10 @@ export default function BookingForm({ selectedEventId, priceOverrides }: Booking
           </div>
 
           <div className="md:col-span-2">
-            <label className={labelClass}>Any Other Information</label>
-            <textarea
-              rows={5}
-              placeholder="Anything else we should know?"
+            <label htmlFor="enquiry-questions" className={labelClass}>Any questions? (optional)</label>
+            <textarea id="enquiry-questions"
+              rows={3}
+              placeholder="Anything you'd like to ask us?"
               value={otherInfo}
               onChange={e => setOtherInfo(e.target.value)}
               className={`${inputClass} resize-none`}
@@ -902,17 +897,6 @@ export default function BookingForm({ selectedEventId, priceOverrides }: Booking
           </span>
         </label>
       </div>
-{selectedEventBasePriceGbp !== null && (
-  <div className="rounded-xl bg-stone-100 p-4 text-center">
-    <p>Estimated price per person</p>
-    <p className="text-2xl font-bold">
-      {toDualCurrencyDisplay(formatGbp(selectedEventBasePriceGbp + roomSupplementGbp))}
-    </p>
-    <p className="text-sm">
-      Subject to availability and confirmation
-    </p>
-  </div>
-)}
       <button
         type="submit"
         disabled={status === 'loading'}

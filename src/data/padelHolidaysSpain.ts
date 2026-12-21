@@ -12,7 +12,7 @@ export const padelHolidayFaqs = [
   {
     question: 'How does payment work?',
     answer:
-      'If you are booking more than 93 days before the event, you can lock in your spot with a deposit of GBP 150 or EUR 175. The remaining balance is then due closer to the trip date and we will confirm the timeline clearly by email. If you are booking inside 93 days, payment is made in full at the time of booking.',
+      'For bookings made more than 90 days before arrival, a GBP 200 deposit per person secures your place, subject to availability and confirmation. The remaining balance is due 90 days before arrival. For bookings within 90 days of arrival, full payment is required at the time of booking.',
   },
   {
     question: 'How do I get from the airport to the hotel?',
