@@ -222,7 +222,7 @@ export const ALL_EVENTS: PadelEvent[] = [
     date: '2nd - 5th February 2027',
     dateShort: 'Feb 2–5',
     nights: 3,
-    status: 'Available',
+    status: 'Sold Out',
     price: '£745.00',
     filled: 0,
     max: 16,
