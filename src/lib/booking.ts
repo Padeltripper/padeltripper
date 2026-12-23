@@ -535,6 +535,10 @@ export async function handleBookingRequest(request: Request, env: BookingEnv): P
       return jsonResponse({ ok: false, error: error || 'Invalid booking payload.' }, 400);
     }
 
+    if (ALL_EVENTS.some(event => event.id === booking.event_id && event.status === 'Sold Out')) {
+      return jsonResponse({ ok: false, error: 'Bookings are closed for this date. Please choose another holiday.' }, 400);
+    }
+
     const supabaseUrl = env.NEXT_PUBLIC_SUPABASE_URL;
     const supabaseKey = env.SUPABASE_SERVICE_ROLE_KEY || env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
