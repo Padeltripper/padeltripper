@@ -48,7 +48,9 @@ export default function VenuesPage() {
           </div>
           <div className="grid md:grid-cols-2 gap-8">
             <article className="rounded-3xl overflow-hidden border border-stone-200 bg-white">
-              <div className="h-64 md:h-80 bg-brand-dark flex items-center justify-center px-6 text-center"><p className="font-serif text-3xl font-black text-white">Club Social Padel <span className="text-brand-red">Pau 5</span></p></div>
+              <div className="h-64 md:h-80 bg-brand-dark flex items-center justify-center p-8 md:p-10">
+                <Image src="/images/venues/pau-5-logo.avif" alt="Club Social Pádel Pau 5 logo" width={1088} height={960} unoptimized className="w-full h-full object-contain" />
+              </div>
               <div className="p-6"><h3 className="font-serif text-2xl font-black text-brand-dark mb-3">Club Social Padel Pau 5</h3><p className="text-stone-600 leading-relaxed">Experience the friendly atmosphere of a local Spanish padel club. Our coaching sessions at Pau 5 focus on improving your technique, developing your tactical understanding and building confidence in match situations. Sessions are adapted to your playing level, so you can get more out of your time on court.</p></div>
             </article>
             <article className="rounded-3xl overflow-hidden border border-stone-200 bg-white">
