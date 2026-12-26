@@ -14,7 +14,7 @@ const aiSearchCrawlers = [
 ];
 
 export default function robots(): MetadataRoute.Robots {
-  const disallowedPaths = ['/api/', '/_next/', '/dashboard/'];
+  const disallowedPaths = ['/api/', '/dashboard/'];
 
   return {
     rules: [

@@ -2,7 +2,6 @@
 
 import Image from 'next/image';
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
 import { ChevronDown } from 'lucide-react';
 
 function AccordionItem({ title, children, defaultOpen = false }: { title: string; children: React.ReactNode; defaultOpen?: boolean }) {
@@ -11,6 +10,8 @@ function AccordionItem({ title, children, defaultOpen = false }: { title: string
   return (
     <div className="bg-white rounded-xl overflow-hidden border border-stone-100 hover:border-stone-200 transition-colors">
       <button
+        type="button"
+        aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}
         className="w-full flex items-center justify-between p-6 text-left hover:bg-stone-50/50 transition-colors"
       >
@@ -21,21 +22,9 @@ function AccordionItem({ title, children, defaultOpen = false }: { title: string
           <ChevronDown size={16} />
         </div>
       </button>
-      <AnimatePresence initial={false}>
-        {isOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: 'easeInOut' }}
-            className="overflow-hidden"
-          >
-            <div className="px-6 pb-6">
-              {children}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <div hidden={!isOpen} className="px-6 pb-6">
+        {children}
+      </div>
     </div>
   );
 }
@@ -99,9 +88,9 @@ export default function EventsFaqSection() {
 
             <AccordionItem title="How does payment work?">
               <div className="text-stone-400 text-sm space-y-3 leading-relaxed">
-                <p>If you&apos;re booking more than 93 days before the event, you can lock in your spot with a small deposit: <strong className="text-brand-dark">&pound;150 or &euro;175</strong>.</p>
-                <p>The remaining balance is then due closer to the trip date, and we&apos;ll confirm the timeline clearly by email.</p>
-                <p>If you&apos;re booking inside 93 days, payment is made in full at the time of booking.</p>
+                <p>If you&apos;re booking more than 90 days before arrival, you can lock in your spot with a small deposit: <strong className="text-brand-dark">&pound;150 or &euro;175</strong>.</p>
+                <p>The remaining balance is due 90 days before arrival. We&apos;ll confirm the payment timeline by email.</p>
+                <p>If you&apos;re booking 90 days or less before arrival, payment is made in full at the time of booking.</p>
               </div>
             </AccordionItem>
 

@@ -318,8 +318,9 @@ function getPaymentEmailFlow(startDateRaw: string | null | undefined, eventId: n
   if (Number.isNaN(eventDate.getTime())) return 'full_payment';
 
   const now = new Date();
-  const daysUntilEvent = Math.floor((eventDate.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
-  return daysUntilEvent > 93 ? 'deposit' : 'full_payment';
+  const todayUtc = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  const daysUntilEvent = Math.round((eventDate.getTime() - todayUtc) / (1000 * 60 * 60 * 24));
+  return daysUntilEvent > 90 ? 'deposit' : 'full_payment';
 }
 
 function isMissingColumnError(error: { code?: string; message?: string } | null | undefined): boolean {

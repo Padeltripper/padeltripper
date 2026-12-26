@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowRight, Calendar, Check, Clock, Star } from 'lucide-react';
 import BookingForm from '@/src/components/BookingForm';
-import { ALL_EVENTS, getEventBySlug, getEventSlug, getVisiblePromoNote } from '@/src/data/events';
+import { ALL_EVENTS, FUTURE_EVENTS, getEventBySlug, getEventSlug, getVisiblePromoNote } from '@/src/data/events';
 import { padelHolidayFaqs } from '@/src/data/padelHolidaysSpain';
 import { SITE_URL } from '@/src/lib/seo';
 import { toDualCurrencyDisplay } from '@/src/lib/pricing';
@@ -35,6 +35,7 @@ export async function generateMetadata({ params }: EventDetailPageProps): Promis
     };
   }
 
+  const isPast = !FUTURE_EVENTS.some(upcoming => upcoming.id === event.id);
   const title = `${event.date} | Padel Holiday Alicante`;
   const description = `${event.date} padel holiday in Alicante, Spain. ${event.nights} nights with coaching, social play, 4-star hotel stay and local Padel Tripper support.`;
   const image = event.image || '/images/post-tournament-celebration.jpg';
@@ -42,6 +43,7 @@ export async function generateMetadata({ params }: EventDetailPageProps): Promis
   return {
     title,
     description,
+    ...(isPast ? { robots: { index: false, follow: true } } : {}),
     alternates: {
       canonical: `/events/${getEventSlug(event)}`,
     },
@@ -74,6 +76,7 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
 
   if (!event) notFound();
 
+  const isPast = !FUTURE_EVENTS.some(upcoming => upcoming.id === event.id);
   const eventUrl = `${SITE_URL}/events/${getEventSlug(event)}`;
   const image = event.image || '/images/post-tournament-celebration.jpg';
   const promoNote = getVisiblePromoNote(event);
@@ -143,10 +146,12 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(eventSchema) }}
-      />
+      {!isPast && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(eventSchema) }}
+        />
+      )}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
@@ -198,7 +203,7 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
             <div className="mt-8 grid max-w-3xl gap-3 sm:grid-cols-3">
               <div className="rounded-2xl border border-white/15 bg-black/25 px-4 py-3 backdrop-blur-sm">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/45">Status</p>
-                <p className="mt-1 font-serif text-xl font-black text-white">{event.status}</p>
+                <p className="mt-1 font-serif text-xl font-black text-white">{isPast ? 'Past date' : event.status}</p>
               </div>
               <div className="rounded-2xl border border-white/15 bg-black/25 px-4 py-3 backdrop-blur-sm">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/45">Shared room</p>
@@ -276,11 +281,11 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
             </div>
 
             <aside className="rounded-2xl border border-stone-200 bg-white p-4 shadow-xl md:p-5 lg:sticky lg:top-24">
-              {event.status === 'Sold Out' ? (
+              {isPast || event.status === 'Sold Out' ? (
                 <div className="rounded-xl bg-stone-100 p-5 text-center">
-                  <p className="mb-2 font-serif text-2xl font-black uppercase text-brand-dark">Sold Out</p>
+                  <p className="mb-2 font-serif text-2xl font-black uppercase text-brand-dark">{isPast ? 'Past date' : 'Sold Out'}</p>
                   <p className="mb-5 text-sm leading-relaxed text-stone-500">
-                    This date is currently sold out. Browse the full events page to find the next available trip.
+                    {isPast ? 'This date has passed. Browse the full events page to find the next available trip.' : 'This date is currently sold out. Browse the full events page to find the next available trip.'}
                   </p>
                   <Link
                     href="/events"

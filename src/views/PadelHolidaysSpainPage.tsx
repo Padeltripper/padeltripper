@@ -120,7 +120,7 @@ const quickAnswers = [
   {
     label: 'Prices',
     title: 'Shared and private rooms',
-    copy: 'Shared rooms usually range from GBP 545-645pp, with private rooms usually ranging from GBP 745-845 depending on date.',
+    copy: 'Scheduled 2027 holidays cost £745 / €865 per person sharing a room or £895 / €1,040 per person in a private room. Flights are not included.',
   },
 ];
 
@@ -128,12 +128,10 @@ export default function PadelHolidaysSpainPage() {
   const [selectedEventId, setSelectedEventId] = useState<number | null>(null);
   const [activeAlicanteIdx, setActiveAlicanteIdx] = useState(0);
   const [activeIncludedIdx, setActiveIncludedIdx] = useState(0);
-  const [activeFaqIdx, setActiveFaqIdx] = useState(0);
 
   const visibleEvents = FUTURE_EVENTS.filter(event => event.status !== 'Sold Out').slice(0, 4);
   const activeAlicante = alicanteHighlights[activeAlicanteIdx];
   const activeIncluded = includedItems[activeIncludedIdx];
-  const activeFaq = padelHolidayFaqs[activeFaqIdx];
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -147,14 +145,6 @@ export default function PadelHolidaysSpainPage() {
     const timer = window.setInterval(() => {
       setActiveAlicanteIdx(index => (index + 1) % alicanteHighlights.length);
     }, 4600);
-
-    return () => window.clearInterval(timer);
-  }, []);
-
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setActiveFaqIdx(index => (index + 1) % padelHolidayFaqs.length);
-    }, 5200);
 
     return () => window.clearInterval(timer);
   }, []);
@@ -506,51 +496,16 @@ export default function PadelHolidaysSpainPage() {
             </h2>
           </div>
 
-          <div className="grid lg:grid-cols-[0.86fr_1.14fr] gap-5 md:gap-7 items-start">
-            <div className="space-y-2">
-              {padelHolidayFaqs.map((item, index) => {
-                const isActive = activeFaqIdx === index;
-
-                return (
-                  <button
-                    key={item.question}
-                    type="button"
-                    onClick={() => setActiveFaqIdx(index)}
-                    aria-expanded={isActive}
-                    className={`w-full rounded-xl border px-4 py-3 text-left transition-colors ${
-                      isActive
-                        ? 'border-brand-red bg-white text-brand-dark shadow-sm'
-                        : 'border-stone-200 bg-white/60 text-stone-600 hover:border-brand-red/40'
-                    }`}
-                  >
-                    <span className="flex items-center justify-between gap-3">
-                      <span className="font-serif text-sm md:text-base font-black uppercase">{item.question}</span>
-                      <ChevronDown
-                        size={17}
-                        className={`shrink-0 transition-transform ${isActive ? 'rotate-180 text-brand-red' : ''}`}
-                      />
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="rounded-2xl border border-stone-200 bg-white p-6 md:p-8 shadow-sm lg:sticky lg:top-24">
-              <div className="mb-5 flex gap-2">
-                {padelHolidayFaqs.map(item => (
-                  <span
-                    key={item.question}
-                    className={`h-1.5 rounded-full transition-all ${
-                      item.question === activeFaq.question ? 'w-10 bg-brand-red' : 'w-3 bg-stone-300'
-                    }`}
-                  />
-                ))}
-              </div>
-              <h3 className="font-serif text-xl md:text-2xl font-black uppercase text-brand-dark mb-4">
-                {activeFaq.question}
-              </h3>
-              <p className="text-sm text-stone-600 leading-relaxed">{activeFaq.answer}</p>
-            </div>
+          <div className="grid gap-3 lg:grid-cols-2 items-start">
+            {padelHolidayFaqs.map((item, index) => (
+              <details key={item.question} open={index === 0} className="group rounded-xl border border-stone-200 bg-white px-4 shadow-sm">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-4 text-brand-dark [&::-webkit-details-marker]:hidden">
+                  <span className="font-serif text-sm md:text-base font-black uppercase">{item.question}</span>
+                  <ChevronDown size={17} className="shrink-0 transition-transform group-open:rotate-180 group-open:text-brand-red" />
+                </summary>
+                <p className="pb-4 text-sm text-stone-600 leading-relaxed">{item.answer}</p>
+              </details>
+            ))}
           </div>
         </div>
       </section>

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import EventsPage from '@/src/views/EventsPage';
-import { ALL_EVENTS } from '@/src/data/events';
+import { FUTURE_EVENTS } from '@/src/data/events';
 import { padelHolidayFaqs } from '@/src/data/padelHolidaysSpain';
 import { SITE_URL } from '@/src/lib/seo';
 
@@ -52,7 +52,7 @@ export default function Page() {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: 'Padel Tripper Retreat Dates',
-    itemListElement: ALL_EVENTS.map((event, index) => ({
+    itemListElement: FUTURE_EVENTS.map((event, index) => ({
       '@type': 'ListItem',
       position: index + 1,
       item: {
@@ -102,7 +102,7 @@ export default function Page() {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: 'Upcoming Padel Tripper holidays in Alicante',
-    itemListElement: ALL_EVENTS.map((event, index) => ({
+    itemListElement: FUTURE_EVENTS.map((event, index) => ({
       '@type': 'ListItem',
       position: index + 1,
       item: {
