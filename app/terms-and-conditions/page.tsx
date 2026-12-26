@@ -57,42 +57,38 @@ export default function TermsAndConditionsPage() {
           </section>
 
           <section>
-            <h2 className="font-serif text-2xl font-bold text-brand-dark mb-3">7. Minimum numbers and cancellation by us</h2>
-            <p>Where a minimum number applies, it will be specified in your booking contract. For a four-day package we will notify you of cancellation for insufficient numbers no later than seven days before the start. If we cancel, you will receive a full refund within 14 days, with compensation where legally required. We recommend waiting for confirmation that the trip will operate before purchasing non-refundable flights.</p>
-          </section>
-
-          <section>
-            <h2 className="font-serif text-2xl font-bold text-brand-dark mb-3">8. Changes before arrival</h2>
+            <h2 className="font-serif text-2xl font-bold text-brand-dark mb-3">7. Changes before arrival</h2>
             <p>We may make insignificant changes to coaches, venues and timings, notifying you clearly on a durable medium. If a significant change is necessary, we will explain the options, including accepting the change or terminating without a cancellation fee, and any applicable refund or price reduction.</p>
+            <p>If we cancel your holiday, you will receive a full refund within 14 days, with compensation where legally required.</p>
           </section>
 
           <section>
-            <h2 className="font-serif text-2xl font-bold text-brand-dark mb-3">9. Delivery, weather and assistance</h2>
+            <h2 className="font-serif text-2xl font-bold text-brand-dark mb-3">8. Delivery, weather and assistance</h2>
             <p>We are responsible for performance of the package services, including those delivered by suppliers. Tell us promptly if a service is not delivered as agreed so we can remedy it. If weather disrupts padel, we will seek suitable alternatives or rearrange sessions where reasonably possible. Your statutory rights to remedies, price reductions, compensation and assistance remain unaffected. We will provide appropriate assistance to travellers in difficulty.</p>
           </section>
 
           <section>
-            <h2 className="font-serif text-2xl font-bold text-brand-dark mb-3">10. Financial protection</h2>
+            <h2 className="font-serif text-2xl font-bold text-brand-dark mb-3">9. Financial protection</h2>
             <p>PT is a member of Protected Trust Services (PTS). Customer payments are handled through our PTS arrangements. Contact us for details of the financial protection applicable to your booking before entering into a contract.</p>
           </section>
 
           <section>
-            <h2 className="font-serif text-2xl font-bold text-brand-dark mb-3">11. Travel documents, insurance and safety</h2>
+            <h2 className="font-serif text-2xl font-bold text-brand-dark mb-3">10. Travel documents, insurance and safety</h2>
             <p>You are responsible for obtaining required travel documents and meeting entry and health requirements. We strongly recommend comprehensive insurance covering padel participation, medical treatment, repatriation and cancellation. Follow venue and coach safety instructions and advise us of relevant participation needs. We may restrict unsafe conduct proportionately, without affecting statutory rights.</p>
           </section>
 
           <section>
-            <h2 className="font-serif text-2xl font-bold text-brand-dark mb-3">12. Complaints</h2>
+            <h2 className="font-serif text-2xl font-bold text-brand-dark mb-3">11. Complaints</h2>
             <p>Raise concerns promptly with your host or email hello@padeltripper.com so we can try to resolve them during the holiday. Unresolved complaints may be submitted in writing after return. This does not restrict your statutory rights.</p>
           </section>
 
           <section>
-            <h2 className="font-serif text-2xl font-bold text-brand-dark mb-3">13. Liability and extraordinary circumstances</h2>
+            <h2 className="font-serif text-2xl font-bold text-brand-dark mb-3">12. Liability and extraordinary circumstances</h2>
             <p>Nothing excludes liability for death or personal injury caused by negligence, fraud or any liability that cannot lawfully be excluded. Extraordinary circumstances do not remove statutory rights to refunds, assistance or other remedies. The Package Travel and Linked Travel Arrangements Regulations 2018 and applicable consumer protections are preserved.</p>
           </section>
 
           <section>
-            <h2 className="font-serif text-2xl font-bold text-brand-dark mb-3">14. Privacy and governing law</h2>
+            <h2 className="font-serif text-2xl font-bold text-brand-dark mb-3">13. Privacy and governing law</h2>
             <p>Personal data is handled under our <a className="text-brand-red hover:underline" href="/privacy-policy">Privacy Policy</a>. Nothing restricts mandatory consumer protections or access to courts available under applicable law.</p>
           </section>
           </div>
