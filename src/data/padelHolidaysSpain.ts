@@ -1,3 +1,5 @@
+import { DEPOSIT_GBP, DEPOSIT_EUR, BALANCE_DUE_DAYS } from '../lib/booking-policy';
+
 export const padelHolidayFaqs = [
   {
     question: 'What does a typical itinerary look like?',
@@ -12,7 +14,7 @@ export const padelHolidayFaqs = [
   {
     question: 'How does payment work?',
     answer:
-      'If you are booking more than 90 days before arrival, a deposit of GBP 150 or EUR 175 per person is normally required. The remaining balance is due 90 days before arrival. Bookings made 90 days or less before arrival require full payment.',
+      `If you are booking more than ${BALANCE_DUE_DAYS} days before arrival, a deposit of GBP ${DEPOSIT_GBP} or EUR ${DEPOSIT_EUR} per person is normally required. The remaining balance is due ${BALANCE_DUE_DAYS} days before arrival. Bookings made ${BALANCE_DUE_DAYS} days or less before arrival require full payment.`,
   },
   {
     question: 'How do I get from the airport to the hotel?',

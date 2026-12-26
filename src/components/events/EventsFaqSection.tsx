@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
+import { DEPOSIT_GBP, DEPOSIT_EUR, BALANCE_DUE_DAYS } from '@/src/lib/booking-policy';
 
 function AccordionItem({ title, children, defaultOpen = false }: { title: string; children: React.ReactNode; defaultOpen?: boolean }) {
   const [isOpen, setIsOpen] = useState(defaultOpen);
@@ -88,9 +89,9 @@ export default function EventsFaqSection() {
 
             <AccordionItem title="How does payment work?">
               <div className="text-stone-400 text-sm space-y-3 leading-relaxed">
-                <p>If you&apos;re booking more than 90 days before arrival, you can lock in your spot with a small deposit: <strong className="text-brand-dark">&pound;150 or &euro;175</strong>.</p>
-                <p>The remaining balance is due 90 days before arrival. We&apos;ll confirm the payment timeline by email.</p>
-                <p>If you&apos;re booking 90 days or less before arrival, payment is made in full at the time of booking.</p>
+                <p>If you&apos;re booking more than {BALANCE_DUE_DAYS} days before arrival, you can lock in your spot with a deposit of <strong className="text-brand-dark">&pound;{DEPOSIT_GBP} or &euro;{DEPOSIT_EUR} per person</strong>.</p>
+                <p>The remaining balance is due {BALANCE_DUE_DAYS} days before arrival. We&apos;ll confirm the payment timeline by email.</p>
+                <p>If you&apos;re booking {BALANCE_DUE_DAYS} days or less before arrival, payment is made in full at the time of booking.</p>
               </div>
             </AccordionItem>
 

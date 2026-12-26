@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { DEPOSIT_GBP, DEPOSIT_EUR, BALANCE_DUE_DAYS } from '@/src/lib/booking-policy';
 
 export const metadata: Metadata = {
   title: 'Terms & Conditions',
@@ -22,7 +23,7 @@ export default function TermsAndConditionsPage() {
       <section className="max-w-4xl mx-auto px-6 py-20 md:py-24">
         <p className="text-brand-red font-semibold uppercase tracking-[0.25em] text-xs mb-4">Legal</p>
         <h1 className="font-serif text-4xl md:text-5xl font-black text-brand-dark uppercase mb-4">Terms & Conditions</h1>
-        <p className="text-stone-500 text-sm mb-10">Last updated: 11 December 2026</p>
+        <p className="text-stone-500 text-sm mb-10">Last updated: 26 December 2026</p>
 
         <div className="space-y-8 text-stone-600 leading-relaxed">
           <section>
@@ -42,7 +43,7 @@ export default function TermsAndConditionsPage() {
 
           <section>
             <h2 className="font-serif text-2xl font-bold text-brand-dark mb-3">4. Payments</h2>
-            <p>A £150 deposit per person is normally required. The balance is due 90 days before arrival; bookings within 90 days require full payment. If payment is overdue we may cancel after reasonable notice, subject to the cancellation terms below.</p>
+            <p>For new bookings, a £{DEPOSIT_GBP} or €{DEPOSIT_EUR} deposit per person is normally required. The balance is due {BALANCE_DUE_DAYS} days before arrival. Bookings made {BALANCE_DUE_DAYS} days or less before arrival require full payment. If payment is overdue we may cancel after reasonable notice, subject to the cancellation terms below.</p>
           </section>
 
           <section>

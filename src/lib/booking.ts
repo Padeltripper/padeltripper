@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import { ALL_EVENTS } from '../data/events';
+import { DEPOSIT_GBP, DEPOSIT_EUR, BALANCE_DUE_DAYS } from './booking-policy';
 
 export interface BookingEnv {
   NEXT_PUBLIC_SUPABASE_URL?: string;
@@ -237,7 +238,7 @@ function buildCustomerHtml(booking: NormalizedBooking, paymentFlow: PaymentEmail
   const eventLabel = booking.event_name || `Event #${booking.event_id}`;
   const paymentParagraph =
     paymentFlow === 'deposit'
-      ? 'Once availability is confirmed, we will send your booking details and deposit payment instructions.'
+      ? `Once availability is confirmed, we will send your booking details and payment instructions for the £${DEPOSIT_GBP} / €${DEPOSIT_EUR} deposit per person. The remaining balance is due ${BALANCE_DUE_DAYS} days before arrival.`
       : 'Once availability is confirmed, we will send your booking details and full payment instructions.';
 
   return `
@@ -320,7 +321,7 @@ function getPaymentEmailFlow(startDateRaw: string | null | undefined, eventId: n
   const now = new Date();
   const todayUtc = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
   const daysUntilEvent = Math.round((eventDate.getTime() - todayUtc) / (1000 * 60 * 60 * 24));
-  return daysUntilEvent > 90 ? 'deposit' : 'full_payment';
+  return daysUntilEvent > BALANCE_DUE_DAYS ? 'deposit' : 'full_payment';
 }
 
 function isMissingColumnError(error: { code?: string; message?: string } | null | undefined): boolean {
