@@ -3,16 +3,16 @@ import AboutPage from '@/src/views/AboutPage';
 import { SITE_URL } from '@/src/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'About Us',
+  title: 'Meet Ollie, Your Local Alicante Padel Host',
   description:
-    'Meet the team behind Padel Tripper. Built from a real Alicante padel community with 700+ events hosted and premium retreat experiences.',
+    'Meet Ollie, our Alicante-based founder and holiday host, who has organised 700+ local padel events and built a community of over 2,000 players.',
   alternates: {
     canonical: '/about',
   },
   openGraph: {
     type: 'website',
     url: `${SITE_URL}/about`,
-    title: 'About Us | Padel Tripper',
+    title: 'Meet Ollie, Your Local Alicante Padel Host | Padel Tripper',
     description:
       'The story behind Padel Tripper and how a local Alicante padel community became premium international trips.',
     images: [
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'About Us | Padel Tripper',
+    title: 'Meet Ollie, Your Local Alicante Padel Host | Padel Tripper',
     description:
       'Built by padel players, for padel players. Meet the team and story behind Padel Tripper.',
     images: ['/images/ollie.jpg'],

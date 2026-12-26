@@ -3,9 +3,9 @@ import HomePage from '@/src/views/HomePage';
 import { SITE_URL } from '@/src/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Padel Holidays in Spain (Alicante)',
+  title: 'Padel Holidays in Alicante, Spain',
   description:
-    'Join premium 4-day padel holidays in Spain, based in Alicante, with elite coaching, 4-star accommodation, and curated international groups.',
+    'Fully hosted 4-day padel holidays in Alicante, Spain. Enjoy 6 hours of coaching, 6 hours of social play and a 4-star hotel. Solo travellers welcome.',
   alternates: {
     canonical: '/',
   },
@@ -19,9 +19,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     url: SITE_URL,
-    title: 'Padel Tripper | Padel Holidays in Spain (Alicante)',
+    title: 'Padel Holidays in Alicante, Spain | Padel Tripper',
     description:
-      'Elite coaching, 4-star accommodation, and unforgettable padel holidays in Spain from Alicante.',
+      'Fully hosted padel holidays in Alicante with coaching, organised social matches and a 4-star hotel. Come alone or with friends.',
     images: [
       {
         url: '/images/hero-padel-camp.jpg',
@@ -33,9 +33,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Padel Tripper | Padel Holidays in Spain (Alicante)',
+    title: 'Padel Holidays in Alicante, Spain | Padel Tripper',
     description:
-      'Elite coaching, 4-star accommodation, and unforgettable padel holidays in Spain from Alicante.',
+      'Fully hosted padel holidays in Alicante with coaching, organised social matches and a 4-star hotel. Come alone or with friends.',
     images: ['/images/hero-padel-camp.jpg'],
   },
 };

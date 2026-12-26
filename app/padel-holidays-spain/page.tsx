@@ -6,9 +6,9 @@ import { padelHolidayFaqs } from '@/src/data/padelHolidaysSpain';
 const pageUrl = `${SITE_URL}/padel-holidays-spain`;
 
 export const metadata: Metadata = {
-  title: 'Padel Holidays Spain | Coaching, Accommodation & Events in Alicante',
+  title: 'Padel Holidays in Spain: A Practical Guide',
   description:
-    'Join premium padel holidays in Spain. Coaching, accommodation, sunshine and an international community in Alicante. View upcoming trips.',
+    'Planning a padel holiday in Spain? Find out what is included, typical costs, how solo trips work, where to play in Alicante and how to enquire.',
   alternates: {
     canonical: '/padel-holidays-spain',
   },
@@ -23,9 +23,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     url: pageUrl,
-    title: 'Padel Holidays Spain | Coaching, Accommodation & Events in Alicante',
+    title: 'Padel Holidays in Spain: A Practical Guide | Padel Tripper',
     description:
-      'Join premium padel holidays in Spain. Coaching, accommodation, sunshine and an international community in Alicante. View upcoming trips.',
+      'Planning a padel holiday in Spain? Find out what is included, typical costs, how solo trips work, where to play in Alicante and how to enquire.',
     images: [
       {
         url: '/images/padel-group-holiday.jpg',
@@ -37,9 +37,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Padel Holidays Spain | Coaching, Accommodation & Events in Alicante',
+    title: 'Padel Holidays in Spain: A Practical Guide | Padel Tripper',
     description:
-      'Join premium padel holidays in Spain. Coaching, accommodation, sunshine and an international community in Alicante. View upcoming trips.',
+      'Planning a padel holiday in Spain? Find out what is included, typical costs, how solo trips work, where to play in Alicante and how to enquire.',
     images: ['/images/padel-group-holiday.jpg'],
   },
 };

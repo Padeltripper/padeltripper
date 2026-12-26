@@ -5,9 +5,9 @@ import { padelHolidayFaqs } from '@/src/data/padelHolidaysSpain';
 import { SITE_URL } from '@/src/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Padel Holidays Spain | Dates & Prices',
+  title: 'Padel Holiday Dates & Prices in Alicante',
   description:
-    'Browse upcoming padel holiday dates in Spain (Alicante). Premium coaching trips with 4-star hotel stays and limited group places.',
+    'Browse 2027 Alicante padel holiday dates and prices. £745 per person sharing or £895 in a private room, with 3 nights, coaching and social play.',
   alternates: {
     canonical: '/events',
   },
@@ -20,9 +20,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     url: `${SITE_URL}/events`,
-    title: 'Padel Holidays Spain | Dates & Prices | Padel Tripper',
+    title: 'Padel Holiday Dates & Prices in Alicante | Padel Tripper',
     description:
-      'Upcoming premium padel holiday dates in Spain (Alicante). Secure your place and request your quotation online.',
+      'Check upcoming Alicante padel holiday dates, room prices and availability. Send a free enquiry for your preferred trip.',
     images: [
       {
         url: '/images/post-tournament-celebration.jpg',
@@ -34,9 +34,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Padel Holidays Spain | Dates & Prices | Padel Tripper',
+    title: 'Padel Holiday Dates & Prices in Alicante | Padel Tripper',
     description:
-      'Upcoming premium padel holiday dates in Spain (Alicante). Secure your place and request your quotation online.',
+      'Check upcoming Alicante padel holiday dates, room prices and availability. Send a free enquiry for your preferred trip.',
     images: ['/images/post-tournament-celebration.jpg'],
   },
 };

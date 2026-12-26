@@ -29,7 +29,7 @@ export default function VenuesPage() {
           >
             <p className="text-brand-red font-semibold uppercase tracking-[0.3em] text-xs mb-4">Play &amp; Stay</p>
             <h1 className="font-serif text-4xl md:text-6xl font-black text-white uppercase mb-4 max-w-4xl">
-              Where You&apos;ll <span className="text-brand-red">Play &amp; Stay</span>
+              Alicante Padel <span className="text-brand-red">Clubs &amp; Hotel</span>
             </h1>
             <p className="text-white max-w-2xl text-lg font-normal">
               Discover the clubs, courts and hotel behind our Alicante padel holidays. We&apos;ll take care of the organisation so you can enjoy your time on and off the court.

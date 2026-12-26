@@ -26,7 +26,7 @@ export default function EventsHero() {
         >
           <p className="text-brand-red font-semibold uppercase tracking-[0.3em] text-xs mb-4">All Dates & Prices</p>
           <h1 className="font-serif text-4xl md:text-6xl font-black text-white uppercase mb-4">
-            Padel Camp <span className="text-brand-red">Dates</span>
+            Padel Holiday <span className="text-brand-red">Dates &amp; Prices</span>
           </h1>
           <p className="text-white/80 max-w-2xl text-lg font-light">
             Browse our upcoming padel coaching holidays in Alicante. From arrival to departure, our team is on hand

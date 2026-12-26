@@ -3,16 +3,16 @@ import VenuesPage from '@/src/views/VenuesPage';
 import { SITE_URL } from '@/src/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Play & Stay',
+  title: 'Alicante Padel Clubs & Hotel',
   description:
-    'Explore coaching options at Club Montemar and Club Social Padel Pau 5, social matches at Bela Padel Center and four-star accommodation at Hotel Alicante Golf.',
+    'Explore coaching at Club Social Padel Pau 5 or Montemar, social matches at Bela Padel Center and accommodation at four-star Hotel Alicante Golf.',
   alternates: {
     canonical: '/venues',
   },
   openGraph: {
     type: 'website',
     url: `${SITE_URL}/venues`,
-    title: 'Play & Stay | Padel Tripper',
+    title: 'Alicante Padel Clubs & Hotel | Padel Tripper',
     description:
       'Discover where you can play and stay on a fully hosted Padel Tripper holiday in Alicante.',
     images: [
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Play & Stay | Padel Tripper',
+    title: 'Alicante Padel Clubs & Hotel | Padel Tripper',
     description:
       'Discover where you can play and stay on a fully hosted Padel Tripper holiday in Alicante.',
     images: ['/images/group-photo.jpg'],

@@ -4,7 +4,7 @@ export const padelHolidayFaqs = [
   {
     question: 'What does a typical itinerary look like?',
     answer:
-      'Tuesday: check in, ease into the trip and usually start with an informal game followed by a welcome drink at Bela. Wednesday: morning coaching at one of our hand-picked clubs, then afternoon social games at Bela Padel Centre. Thursday: another morning coaching session, afternoon padel at Bela and a night out in Alicante. Friday: final coaching session, farewells around 12.15pm, with optional extra play if you have a later flight.',
+      'Tuesday: check in, ease into the trip and usually start with an informal game followed by a welcome drink at Bela. Wednesday: morning coaching at one of our hand-picked clubs, then afternoon social games at Bela Padel Centre. Thursday: another morning coaching session, afternoon padel at Bela and a hosted group dinner in Alicante. Friday: final coaching session, farewells around 12.15pm, with optional extra play if you have a later flight.',
   },
   {
     question: 'Do flights come with the package?',
@@ -24,7 +24,7 @@ export const padelHolidayFaqs = [
   {
     question: 'What happens between coaching sessions?',
     answer:
-      'Between sessions the time is yours. Head back to the hotel for a swim and some downtime, or stay at the club and use the bar and facilities on site. Evenings are unstructured, and Alicante has a brilliant restaurant and bar scene. We will share recommendations and often join the group for a drink or dinner.',
+      'Between sessions the time is yours. Head back to the hotel for a swim and some downtime, or stay at the club and use the bar and facilities on site. Apart from the hosted Thursday group dinner, there is free time in the evenings. We will share recommendations for local restaurants and bars.',
   },
   {
     question: 'Where do we stay?',
@@ -44,7 +44,7 @@ export const padelHolidayFaqs = [
   {
     question: 'What padel level do I need?',
     answer:
-      'Most Padel Tripper holidays are designed for mixed abilities, with coaching and social play arranged so there is something for everyone. If a date has a specific level requirement, we make that clear before you book.',
+      'Most Padel Tripper holidays are designed for mixed abilities. Coaching is adapted to your playing level and social games are organised by our host. If you are new to the sport or unsure about your level, ask Ollie before choosing a date.',
   },
   {
     question: 'Do I need my own partner?',
@@ -54,7 +54,27 @@ export const padelHolidayFaqs = [
   {
     question: 'How much does a padel holiday in Spain cost?',
     answer:
-      'Scheduled 2027 Alicante trips cost GBP 745 per person in a shared room or GBP 895 for a private room. Exact pricing is shown on the events page and enquiry form.',
+      'Scheduled 2027 Alicante trips cost £745 (€865) per person sharing a room or £895 (€1,040) for a private room. Flights are separate. Exact prices and available dates are shown on the events page and enquiry form.',
+  },
+  {
+    question: 'What is included in the £745 padel holiday?',
+    answer:
+      'Our standard four-day holiday includes three nights at four-star Hotel Alicante Golf with breakfast, six hours of professional padel coaching, six hours of organised social play, a welcome drink and gifts, a hosted group dinner and a trip photo album. Ollie is based in Alicante and hosts the group throughout. Flights are not included.',
+  },
+  {
+    question: 'Where do we play padel in Alicante?',
+    answer:
+      'Coaching is arranged at Club Social Padel Pau 5 or Club Montemar, subject to availability, with organised social matches at Bela Padel Center. We stay at Hotel Alicante Golf near Playa San Juan and confirm coaching arrangements before booking.',
+  },
+  {
+    question: 'Can I organise a private padel holiday for my club?',
+    answer:
+      'Yes. We arrange private, fully hosted holidays for friends, clubs and coaching groups. Tell us your preferred dates, group size and playing levels, and we can put together an itinerary and quotation.',
+  },
+  {
+    question: 'How do I book a padel holiday?',
+    answer:
+      'Choose an available date and send us an enquiry. We will confirm availability and the quotation by email before you commit to a booking. You can also contact Ollie directly if you have questions first.',
   },
 ];
 

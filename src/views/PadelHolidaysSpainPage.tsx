@@ -110,12 +110,12 @@ const quickAnswers = [
   {
     label: 'Location',
     title: 'Alicante, Spain',
-    copy: 'Sunshine, strong padel clubs, beach time and simple travel links from major UK and European cities.',
+    copy: 'Our trips are based near Playa San Juan in Alicante, with local coaching clubs, organised matches at Bela Padel Center and easy access to the beach.',
   },
   {
     label: 'Included',
     title: 'Hotel, coaching and social play',
-    copy: 'Accommodation, daily padel, professional coaching, organised group moments and local support throughout the trip.',
+    copy: 'Three nights at 4-star Hotel Alicante Golf with breakfast, six hours of coaching, six hours of organised social play and local hosting throughout.',
   },
   {
     label: 'Prices',
@@ -184,7 +184,7 @@ export default function PadelHolidaysSpainPage() {
               Padel Holidays <span className="block text-brand-red">in Spain</span>
             </h1>
             <p className="text-lg md:text-xl text-white/78 leading-relaxed max-w-2xl mb-9 font-light">
-              Experience world-class padel, sunshine, coaching and an international community in Alicante.
+              Find out what a four-day padel holiday in Spain includes, what it costs and how to plan your trip to Alicante, with help from our local host Ollie.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
               <Link
@@ -399,10 +399,13 @@ export default function PadelHolidaysSpainPage() {
                 Why Choose Spain For A <span className="text-brand-red">Padel Holiday?</span>
               </h2>
               <p className="max-w-lg text-sm text-stone-600 leading-relaxed">
-                Spain is where padel lives every day: busy clubs, experienced coaches and social match play. Alicante adds
-                sunshine, strong facilities and easy access from major European cities.
+                Our founder Ollie lives in Alicante and has organised over 700 local padel events. We base our holidays at Hotel Alicante Golf near Playa San Juan, with coaching at Club Social Padel Pau 5 or Club Montemar and social matches at Bela Padel Center. The regular venues are close to the hotel, so there is time to relax between sessions.
               </p>
 
+              <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+                <Link href="/venues" className="text-sm font-semibold text-brand-red underline underline-offset-4">Explore our Alicante padel clubs and hotel</Link>
+                <Link href="/about" className="text-sm font-semibold text-brand-red underline underline-offset-4">Meet your local host</Link>
+              </div>
               <div className="mt-7 flex flex-wrap gap-2">
                 {alicanteHighlights.map((item, index) => (
                   <button
@@ -487,7 +490,7 @@ export default function PadelHolidaysSpainPage() {
         </div>
       </section>
 
-      <section className="py-16 md:py-24 px-6 bg-brand-light border-b border-stone-200/70">
+      <section id="faq" className="scroll-mt-24 py-16 md:py-24 px-6 bg-brand-light border-b border-stone-200/70">
         <div className="max-w-6xl mx-auto">
           <div className="mb-9 max-w-3xl">
             <p className="text-brand-red font-semibold uppercase tracking-[0.3em] text-[10px] mb-4">FAQ</p>

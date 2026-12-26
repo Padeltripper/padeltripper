@@ -70,7 +70,7 @@ export default function HomePage() {
               Experience Alicante like a local.
             </p>
             <p className="mb-5 max-w-xl text-base leading-relaxed text-white md:mb-6 md:text-lg">
-              Join Ollie, your locally based host, for four days of professional coaching, social matches and great company. We live here, play here and know the courts. Come alone or with friends.
+              Join Ollie, your locally based host, for a fully hosted four-day padel holiday in Alicante, Spain. Enjoy professional coaching, social matches and great company. Come alone or with friends.
             </p>
             <div className="mb-4 grid max-w-xl grid-cols-2 gap-x-4 gap-y-3 text-sm text-white sm:gap-x-6">
               <p><strong className="block text-lg">700+</strong> Local events hosted</p>
@@ -122,7 +122,8 @@ export default function HomePage() {
           </div>
           <p className="mt-4 text-xs text-stone-500">Typical schedule; session times may vary subject to court availability.</p>
           <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <Link href="/events#full-itinerary" className="inline-flex items-center gap-2 text-sm font-semibold text-brand-red underline underline-offset-4">Explore the full itinerary &amp; FAQs <ArrowRight size={14} /></Link>
+            <Link href="/events#full-itinerary" className="inline-flex items-center gap-2 text-sm font-semibold text-brand-red underline underline-offset-4">Explore the full itinerary <ArrowRight size={14} /></Link>
+            <Link href="/padel-holidays-spain#faq" className="inline-flex items-center gap-2 text-sm font-semibold text-brand-red underline underline-offset-4">Padel holiday guide &amp; FAQs <ArrowRight size={14} /></Link>
             <a href="#meet-ollie" className="inline-flex items-center gap-2 text-sm font-semibold text-brand-dark underline underline-offset-4">Got a question? Chat with Ollie <MessageCircle size={16} aria-hidden="true" /></a>
           </div>
         </div>
@@ -171,7 +172,7 @@ export default function HomePage() {
             <p className="text-stone-400 leading-relaxed">
               Every padel holiday in Alicante includes 4&#8209;star hotel
               with B&amp;B, 6 hours of coaching, 6 hours of social play, welcome gifts, a team night out and a trip
-              photo album. Flights not included.
+              photo album. Flights not included. <Link href="/venues" className="font-semibold text-brand-red underline underline-offset-4">See the padel clubs and hotel.</Link>
             </p>
           </div>
 
@@ -287,7 +288,7 @@ export default function HomePage() {
                         : 'bg-brand-dark text-white hover:bg-brand-red'
                     }`}
                   >
-                    {event.status === 'Sold Out' ? 'Sold Out' : 'Book This Trip'}
+                    {event.status === 'Sold Out' ? 'Sold Out' : 'Enquire About This Trip'}
                   </Link>
                 </div>
               </div>

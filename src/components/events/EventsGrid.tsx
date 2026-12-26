@@ -129,7 +129,7 @@ export default function EventsGrid({ events, onSelectEvent }: EventsGridProps) {
                   onClick={() => onSelectEvent(event.id)}
                   className="relative z-[2] block w-full py-3.5 bg-brand-dark text-white text-center font-semibold uppercase tracking-widest text-xs rounded-full hover:bg-brand-red transition-all duration-300 mt-auto"
                 >
-                  Book This Trip
+                  Enquire About This Trip
                 </a>
               )}
             </motion.div>
